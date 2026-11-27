@@ -105,7 +105,7 @@ Under the viewer: Undo, Redo, Refine, 3D Print, Check Printability, Share, Expor
 | Image models | Nano Banana only | all six, standard credits | all six, **free monthly generations, then 80% off** | all six, free |
 | 8K texture | limited | limited | unlimited | unlimited |
 
-Every plan card also says **"Shared credits across Studio and MCP"** and **"Create 3D in your AI Agent with MCP"**, and the Resources menu lists **Tripo CLI** and **Tripo MCP**. This is newer than the 19.11 reading (the GitHub MCP spent API credits, a separate pool): not tested. Credit packs: $10 for 1,000; $100 for 10,000 + 2,000; $500 for 50,000 + 12,000; $1,000 for 100,000 + 30,000.
+Every plan card also says **"Shared credits across Studio and MCP"** and **"Create 3D in your AI Agent with MCP"**, and the Resources menu lists **Tripo CLI** and **Tripo MCP**. This is newer than the 19.11 reading (the GitHub MCP spent API credits, a separate pool): the server's tools were read 27.11 ("Tripo MCP" below) and none shows the balance or the pool, so it is still unconfirmed. Credit packs: $10 for 1,000; $100 for 10,000 + 2,000; $500 for 50,000 + 12,000; $1,000 for 100,000 + 30,000.
 
 ### Agentic Canvas
 
@@ -116,6 +116,24 @@ Starter templates: Image-to-Parts 3D Printing, White Model Wireframe Diagram, Mo
 - On the user's first own model: the Retry button and its price, Edit Mesh, Generate Multi-Views and its price.
 - Agentic Canvas's nodes and AI 3D Lab's prices (needs a canvas project).
 - The image tool's price per picture (with a prompt typed).
+
+## Tripo MCP (the Studio server), read 27.11.2026
+
+Read-only: the 39 tools' own descriptions and the free list calls; no task was submitted. Server `https://msapi.tripo3d.ai/mcp`, signed in to one personal Studio account; its instructions say API-key (OpenAPI) tasks, public gallery links and other accounts' assets are separate and return not_found.
+
+| Group | Tools |
+|---|---|
+| Free reads (16) | list: model tasks, active tasks, model assets, image assets, model exports, motion assets, motion presets; get: model task, task progress, task by idempotency key (model and image), model asset (GLB link, part names), model export, image asset, image task, motion asset |
+| Free, not a read (4) | image and model upload grants (signed PUT; PNG/JPEG/WebP to 20 MiB; GLB/FBX/OBJ/STL to 100 MiB), copy model ("free shallow copy"), cancel task |
+| Submit work (19) | text, image and multi-view to model (HD or Smart Mesh); generate multi-view images, split image, upscale image; texture, PBR, texture upscale, UV unwrap; remesh, smart low-poly; segment, complete; rig, text to motion, retarget; export, import |
+
+- **No tool reads the account, plan, credit balance or any price.** Every submitting tool's text says it "does not verify account balance, remaining allowances or account-specific charges, and cannot guarantee a spending cap"; credit figures are reference estimates. The six list calls made returned empty lists, which say nothing of the plan. So the plan, the balance, whether the pool is the Studio web credits or the API credits, and every price stay **unconfirmed** through the tools; the plans page's "Shared credits across Studio and MCP" is the only claim. To confirm: with the owner's OK on the price, one smallest run (Smart Mesh P1.0 Fast, 35 on the screen) and the Studio balance read before and after.
+- **Models offered:** HD v2.5, v3.0, v3.1; Smart Mesh Nexus v1.0 (P1.0) and v2.0 (P2.0). **H3.5 Preview is not available** ("unlisted versions such as v3.5 are not available on this endpoint").
+- **Settings that exist:** quad (P2 default true; P1 triangles only); face_limit 500 to 20,000 (P1), 25,000 quad / 50,000 triangles (P2), 50,000 quad / 1,000,000 triangles / 2,000,000 on v3.1 "detailed" (HD); symmetry (P2); texture on/off; texture_quality standard 2K, detailed 4K, extreme 8K ("higher tiers require plan entitlement and cost additional credits"); pbr; delight (Remove Lighting); geometry_quality standard/detailed (v3.1 only); generate_parts with granularity (HD, texture off); negative prompt (HD only); multi-view with front plus left, right, back.
+- **Texture step:** takes one prompt (4,000 characters), one picture, or front/left/right/back; texture_quality, delight, **texture_alignment original_image or geometry**, a seed, a style picture, part names. **No PBR switch there: PBR is its own tool**, so "PBR off" means not calling it (model creation has a pbr flag).
+- **Export:** GLB is free from the model asset's link (no export quota); the export tool gives glb, fbx, obj, stl, usdz, 3mf, with fbx presets blender / 3dsmax / mixamo, texture packaging, texture size 512 to 8192, UV repack, orientation.
+- **On the screen but not in the tools:** Number of Generation 1/2/4 at one price and per-model polycounts (one call is one task); Ultra Mesh Quality; Part completion (picture upgrade); the Export dialog's Size in m/mm/cm/inch; DCC Bridge; the privacy setting; a Retry button (a repeated idempotency key returns the first task, "never a free retry"); H3.5 Preview. In the tools but not on the screen: P2 with triangles (to 50,000).
+- **Pictures:** every model, texture or view call needs an uploaded picture (signed PUT, then the object key); a picture Tripo generated must be downloaded and re-uploaded first.
 
 ## Points to settle by testing
 
