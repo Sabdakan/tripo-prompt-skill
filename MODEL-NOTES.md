@@ -109,7 +109,20 @@ Every plan card also says **"Shared credits across Studio and MCP"** and **"Crea
 
 ### Agentic Canvas
 
-Starter templates: Image-to-Parts 3D Printing, White Model Wireframe Diagram, Modular Game Character Assembly, Game Asset Iteration, Draft to Assets, Multi-color 3D Printing Asset, Image to Relief, Clay to HD Models, Variations of Building, Multi-View Game Character and Weapon Set, Custom Relief Refrigerator Magnets, Modular Asset Generation. The node list needs a canvas project: not opened, so as not to create one unasked.
+Starter templates: Image-to-Parts 3D Printing, White Model Wireframe Diagram, Modular Game Character Assembly, Game Asset Iteration, Draft to Assets, Multi-color 3D Printing Asset, Image to Relief, Clay to HD Models, Variations of Building, Multi-View Game Character and Weapon Set, Custom Relief Refrigerator Magnets, Modular Asset Generation.
+
+**Read 27.11 in a canvas project (a Max plan):**
+- **Add Node:** Resources: Upload. Image: Generate Image, Element Extraction, Cutout, Multi-view. Model: HD Model, Smart Mesh, Segmentation, Retopology, Smart UV, Texture Generation, PBR, Rigging, Animation. A node's "add and connect next node" menu offers what fits its output (after an image: HD Model, Smart Mesh, Texture Generation, AI 3D Lab).
+- **Generate Image node:** a prompt, an image reference, Number of Images 1 to 4 (default 1), aspect ratio, templates, a model (default GPT Image 2); its button showed 20 struck to 0, the same free image allowance as the Image workspace.
+- **AI 3D Lab** is a node joined after an asset, not in the Add Node list: "Inspect, edit, and repair assets, or build interactive game scenes and web pages", badge "GPT-Astra". It opens a chat panel ("repair geometry or textures, or create something new"); its "Task instructions" can be saved and reused. No price shows before a request; the plans say Max pays 50% of its credits.
+- **The Agent panel** has two modes: Control ("Review key steps before Agent continues") and Auto ("Let Agent proceed with fewer confirmations").
+- **The MCP does not reach the canvas**: no MCP tool opens a canvas or runs its nodes, and the canvas shows only Studio's own assets.
+
+### Image workspace (read 27.11, a Max plan)
+
+- Models with Tripo's own lines: GPT Image 2 ("Deep Understanding & Accuracy", about 1 min), GPT Image 2.5 ("Next-Level Precision", about 1 min), Nano Banana Pro ("Smart & High Quality", about 40 s), Nano Banana 2 (about 20 s), Nano Banana (about 20 s), Midjourney v8.2 ("Artistic & Text-Driven", about 45 s). With Midjourney selected the prompt box has **no picture button**: it takes text only.
+- Settings: aspect 1:1, 16:9, 9:16, 4:3, 3:4; Number of Images 1 to 4 (the page remembers the last choice); 4K Resolution (members). Each image has Edit, 4K upscale, Multiview, Cutout, download and Generate 3D on hover.
+- Seen once: an edit that only asked to move and reduce surface holes on an attached picture was done by GPT Image 2.5 and returned almost unchanged by Nano Banana Pro.
 
 ### Still to read
 
