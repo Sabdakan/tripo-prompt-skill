@@ -117,6 +117,14 @@ Starter templates: Image-to-Parts 3D Printing, White Model Wireframe Diagram, Mo
 - **AI 3D Lab** is a node joined after an asset, not in the Add Node list: "Inspect, edit, and repair assets, or build interactive game scenes and web pages", badge "GPT-Astra". It opens a chat panel ("repair geometry or textures, or create something new"); its "Task instructions" can be saved and reused. No price shows before a request; the plans say Max pays 50% of its credits.
 - **The Agent panel** has two modes: Control ("Review key steps before Agent continues") and Auto ("Let Agent proceed with fewer confirmations").
 - **The MCP does not reach the canvas**: no MCP tool opens a canvas or runs its nodes, and the canvas shows only Studio's own assets.
+- **The canvas cannot take a finished model** (27.11): its Upload node accepts pictures only (a .glb upload made no node), and AI 3D Lab follows only a model generated on the canvas. To change a model made elsewhere, use Studio's own tools or a 3D editor; the Agent itself did not know a way.
+
+### Changing a model that already exists (27.11, one project's tests)
+
+- **Studio's "Upload 3D Model"** (OBJ, FBX, STL, GLB up to 150 MB) is free; a "Find the best angle" step with "Use Original UV" (on) comes first. The model then takes Texture, Edit, Segment, Retopology, Rig.
+- **Magic brush, Gen Mode, adds nothing local:** it redraws the whole current view. At Creativity 0.6 it changed a hand-inked look to flat plastic and scattered new round holes; at 0.3 it kept the look and ignored the asked-for damage (a bite hole, cracks). The button said 5 a preview, but the balance did not move after four previews over the day.
+- **Segmentation** showed 40 struck to 0 on the button (a Max account, 27.11).
+- **For exact changes** (holes moved, a part broken off, damage states) a 3D editor on the same mesh and maps does what these tools do not. Tripo's meshes are split along UV seams and carry baked split normals, and detail such as holes lives in the paint, the normal map and the mesh together: weld, edit all three, clear the normals, and judge in a lit render.
 
 ### Image workspace (read 27.11, a Max plan)
 
