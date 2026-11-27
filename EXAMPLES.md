@@ -94,7 +94,7 @@ ASSUMED     the fox is small on screen and seen from every side, because the cam
 LOOK AT     a full turn, then from above against the top check picture · four separate legs, none fused to the body or to each other · the tail is one solid piece, clear of the back legs · both ears present · left and right match · the scarf sits in the same place on every side
 IF IT COMES OUT WRONG
 - Legs fused or missing -> thicker legs and wider gaps in the views; a new try
-- All four tries lost a leg -> one new run at a higher count (say 8,000); a spread over several counts is one paid run per count
+- All four tries lost a leg -> one new run of 4 with "Use Same Polygon Count" off: 6,000, 8,000, 10,000 and 12,000, for the same 100 credits; keep the lowest count that held
 - The top is wrong or smeared -> retexture with the front and side views as references; fix what is left in the 3D program
 - Left and right differ -> mirror the left view to make the right view, so both are identical
 - The tail came back as noise or loose cards -> draw it as one solid shape in the views

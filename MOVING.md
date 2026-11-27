@@ -35,7 +35,7 @@ It is kept in the asset's shared folder with its Asset Card. The design is drawn
 | **Generator** | Smart Mesh, P1.0 Fast | Smart Mesh, P1.0 Fast | **Smart Mesh, P2.0**: its quads and edge flow are made for rigging and bending |
 | **Topology** | Triangles (P1.0 Fast has no other) | Triangles | Quads |
 | **Polycount** | The budget (P1.0 Fast: 500 to 20,000) | The budget for each part | 1.5 to 2 times the budget, reduced afterwards; never so low that a joint has nothing to fold (P2.0: 500 to 25,000) |
-| **Tries** | Number of Generation 1 | Number of Generation 1 | Number of Generation 4: four tries at that **one** count. A spread over counts is one paid run per count |
+| **Tries** | Number of Generation 1 | Number of Generation 1 | Number of Generation 4 (P2.0, same price as 1): four tries at one count, or for the first of a kind four counts ("Use Same Polygon Count" off) |
 | **Parts** | None | Best: each moving part is **its own model from its own pictures** (its own budget and retries). Or one model split afterwards: Generate in Parts, or Segmentation with part completion, which rebuilds the hidden ends | None (one skin) |
 | **Rig** | None | None: the engine turns the part about its turning point | The project's own skeleton in a 3D program; or Tripo: rig check, then the type (biped, quadruped, hexapod, octopod, avian, serpentine, aquatic) |
 | **Export** | GLB | GLB, one file per part, or one file with named parts | FBX (keeps quads and skeleton) |

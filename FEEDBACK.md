@@ -66,7 +66,7 @@ When the user pastes screenshots of the model (ask for front, back, both sides, 
 Rules for a try:
 - One change per try, named, so cause and effect stay visible.
 - A structural miss gets a fresh try before any rewording. Say what a retry costs on the user's plan (table below): failed generations are refunded, and retries are free on some plans.
-- Number of Generation 2 or 4 gives more tries at the **same** polycount. To try another polycount, run again at that count: each count is its own paid run.
+- On Smart Mesh P2.0, Number of Generation 4 costs the same as 1: four tries at one polycount, or, with "Use Same Polygon Count" off, four different counts in one run. On P1.0 Fast every count is its own run.
 - Stop regenerating once the silhouette and the main forms are right; what is left is cleanup.
 - After three tries without progress, change the route: more views, a simpler design, text for a blockout, parts made separately, or a 3D artist for that asset. Say so.
 - A good shape with bad paint is a retexture, not a new model.
@@ -74,19 +74,19 @@ Rules for a try:
 
 ### What a redo costs
 
-The rule: **read the price on the button before pressing it**, and record anything new in MODEL-NOTES.md. The numbers below were on the buttons on 20.11.2026 (SETTINGS.md, "Redoing a model", has the rest).
+The rule: **read the price on the button before pressing it**, and record anything new in MODEL-NOTES.md. The numbers below were on the buttons on 27.11.2026, a paid plan (SETTINGS.md, "Redoing a model", has the rest).
 
 | The fix | What it costs |
 |---|---|
 | A new generation, Smart Mesh, P1.0 Fast | 35 credits; the texture is a separate step afterwards |
-| A new generation, Smart Mesh, P2.0 | 100 credits; the texture is a separate step afterwards |
-| A new generation, HD Model, H3.1 | 55 credits with texture at 4K, PBR and remove lighting |
-| Number of Generation 4 | Four tries at one polycount; the price shows on the button once 4 is picked |
-| Another polycount | One more paid run per count |
+| A new generation, Smart Mesh, P2.0 | 100 credits for 1, 2 or 4 tries; the texture is a separate step afterwards |
+| A new generation, HD Model | H3.5 Preview 60, H3.1 55, H3.0 and H2.5 40, with texture at 4K, PBR and remove lighting |
+| Another polycount | P2.0: put it in the same run (four counts, "Use Same Polygon Count" off). P1.0 Fast: one more run |
 | Retry of a generation | Free retries: none on Free, 3 on Pro, unlimited on Max and Team (pricing page); what counts as a retry is read from the button |
 | A failed generation | Nothing: credits come back within an hour |
 | One bad region | Edit Mesh, Retry Selection (Smart Mesh): read the button |
-| Good shape, bad paint | The Texture step again: read the button (pricing page: 10, PBR +5, HD +10) |
+| Good shape, bad paint | The Texture step again: 2K 10, 4K 20, 8K 30; or Edit's Magic brush on one patch, 5 a preview |
+| Good shape, wrong topology | Retopology: 5 to 40 (SETTINGS.md, "After generation") |
 
 ## The log
 

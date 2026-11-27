@@ -69,17 +69,20 @@ When in doubt, more views beat more words. Views are front, left, right and back
 
 **Why no top view goes into Tripo.** Tripo has four slots (front, left, right, back) and none for the top, and its own help says a top-down view fights the other views and distorts the model. The four views already fix the width, length and height. Still draw the top as a **check picture**: it is not uploaded, but the model's top is compared with it.
 
-**Which generator.** Tripo Studio has two tabs. What the screen showed on 20.11.2026:
+**Which generator.** Tripo Studio has two tabs. What the screen showed on 27.11.2026 (a paid plan):
 
 | Tab, AI Model | For | Polycount | Generate button |
 |---|---|---|---|
 | Smart Mesh, P1.0 Fast | Game assets that do not bend; triangles only | 500 to 20,000 (default 5,000) | 35 credits |
-| Smart Mesh, P2.0 | Game assets that will be rigged and bent; quads | 500 to 25,000 (default 5,000) | 100 credits |
+| Smart Mesh, P2.0 | Game assets that will be rigged and bent; quads | 500 to 25,000 (default 5,000) | 100 credits, the same for 1, 2 or 4 tries |
+| HD Model, H3.5 Preview (new) | Printing and close-up art; a detailed source | 500 to 5,000,000 | 60 credits |
 | HD Model, H3.1 | Printing and close-up art | 500 to 2,000,000 | 55 credits with texture at 4K, PBR and remove lighting |
 
 For a game, use Smart Mesh. Its panel has no texture settings: you texture the model in a separate step afterwards, once the shape is right. Prices change, so the button is the truth.
 
-**Which polycount.** Your project's budget, never above the model's limit. "Number of Generation: 4" gives four tries at **one** count (the same count for all four), so pick the count first: the budget for a chunky object, 1.5 to 2 times it for thin legs and tails, reduced afterwards. Keep the best of the four. Trying several counts means one paid run per count. Thin legs and tails break when the count is too low.
+**Which polycount.** Your project's budget, never above the model's limit. Thin legs and tails break when the count is too low. On P2.0, "Number of Generation: 4" costs the same as 1, and "Customize Poly Counts" lets you choose:
+- **"Use Same Polygon Count" on:** four tries at one count. Use it when you know the count; keep the best of the four.
+- **Off:** each of the four gets its own count. Use it for the first model of a kind: for example the budget, 1.5, 2 and 3 times it. Keep the lowest count that held every leg, and use that count for the rest of the kind.
 
 ---
 
@@ -87,9 +90,10 @@ For a game, use Smart Mesh. Its panel has no texture settings: you texture the m
 
 | Case | Cost, per Tripo's pages |
 |---|---|
-| A new generation | The price on the button: Smart Mesh P1.0 Fast 35, P2.0 100; HD Model H3.1 55 with texture (read 20.11.2026) |
-| Four tries at once | "Number of Generation: 4" (members): four results at one polycount; the button shows the price once 4 is picked |
-| Another polycount | One more paid run per count |
+| A new generation | The price on the button: Smart Mesh P1.0 Fast 35, P2.0 100; HD Model H3.5 Preview 60, H3.1 55 with texture (read 27.11.2026) |
+| Four tries at once | P2.0, "Number of Generation: 4": the same 100 credits as one try, at one polycount or at four |
+| Another polycount | P2.0: in the same run. P1.0 Fast: one more run |
+| New paint only | Texture: 2K 10, 4K 20, 8K 30 credits; one patch with the Magic brush, 5 |
 | The generation failed | Nothing: credits come back within an hour |
 | You retry a generation | Free retries: 3 on Pro, unlimited on Max and Team |
 | One area is wrong | Edit Mesh: draw a box over it and retry only that area |

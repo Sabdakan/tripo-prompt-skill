@@ -88,6 +88,7 @@ Before uploading, put the four side by side: same height, same pose, same colour
 
 ## Colour and line in the picture
 
+- **Tripo's own upload box names three bad inputs** (its "Image Tips", read 27.11): "Too Flat (2D)", "Messy Background", "Subject Incomplete". Check every picture against those three before it goes in.
 - **Shading helps the shape, and the texture step removes it.** A reference with soft, even studio shading gives Tripo the form; flat unshaded colour gives flatter geometry. Hard light and cast shadows are what hurt. Turn on "remove lighting" (delight) when texturing so the shading does not stay painted on.
 - A flat-colour or cel look for the game is made by the engine's shader on the finished model, not by a flat reference.
 - Outlines drawn in the design are baked into the texture as lines. Keep them only if the project wants drawn lines on its models; a project that draws outlines with a shader wants the picture without them.

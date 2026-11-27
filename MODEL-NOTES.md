@@ -6,28 +6,28 @@ Tripo changes its models, names and prices often, and its own pages disagree wit
 
 | Fact | Per Tripo's pages (read 2026-11-19) | Confirmed by the user |
 |---|---|---|
-| Generators in Tripo Studio | HD Model (H3.1, up to 2M polygons, minutes) and Smart Mesh (game assets, about 5,000 by default, seconds); Smart Mesh P2.0 as an add-on (quads) | Seen 20.11 (a free-plan account): tabs **HD Model** and **Smart Mesh**. HD Model's AI Model list shows H3.1 "Best Quality". Smart Mesh's list: **P2.0** and **P1.0 · Fast** |
-| Smart Mesh range | 500 to 50,000 triangles; P2.0 quads 500 to 25,000 | Seen 20.11: **P1.0 Fast: triangles only, 500 to 20,000, default 5,000. P2.0: quads, 500 to 25,000, default 5,000.** The Smart Mesh panel has no texture settings: texture is the later Texture step |
-| HD Model settings (Geometry & Texture) | - | Seen 20.11, defaults: Ultra Mesh Quality on, AI Complete off, Texture on, Texture Quality 2K / **4K** / 8K (8K members, "Trial x1"), Remove Lighting on, PBR on, Topology Quad / Triangle, Polycount 500 to 2,000,000 (set to 2,000,000). Members only: Generate in Parts, 8K Texture |
-| Credits on the Generate button | - | Seen 20.11: **HD Model 55** (with the defaults above, texture included); **Smart Mesh P1.0 Fast 35**; **Smart Mesh P2.0 100** (shown as 0 there: "Trial x2"). Matches the pricing page (Smart Mesh 35, P2.0 +65) |
+| Generators in Tripo Studio | HD Model (H3.1, up to 2M polygons, minutes) and Smart Mesh (game assets, about 5,000 by default, seconds); Smart Mesh P2.0 as an add-on (quads) | Seen 20.11 (a free-plan account): tabs **HD Model** and **Smart Mesh**. HD Model's AI Model list shows H3.1 "Best Quality". Smart Mesh's list: **P2.0** and **P1.0 · Fast**. **Seen 27.11 (a Max plan):** HD Model's list is **H3.5 Preview** (New, "True 3D Fidelity"), **H3.1** "Refined & Reliable", **H3.0** "Fast & Balanced", **H2.5** "Legacy"; Smart Mesh's is still P2.0 and P1.0 - Fast. Prices and settings per model: "The paid screen" below |
+| Smart Mesh range | 500 to 50,000 triangles; P2.0 quads 500 to 25,000 | Seen 20.11 and again 27.11: **P1.0 Fast: triangles only (Quad greyed), 500 to 20,000, default 5,000. P2.0: quads only (Triangle greyed), 500 to 25,000, default 5,000.** The Smart Mesh panel has no texture settings: texture is the later Texture step |
+| HD Model settings (Geometry & Texture) | - | Seen 20.11, defaults: Ultra Mesh Quality on, AI Complete off, Texture on, Texture Quality 2K / **4K** / 8K (8K members, "Trial x1"), Remove Lighting on, PBR on, Topology Quad / Triangle, Polycount 500 to 2,000,000 (set to 2,000,000). Members only: Generate in Parts, 8K Texture. **27.11:** the "AI Complete" switch now reads **"Part completion"** (its tooltip, headed "Upscale", says it improves the input picture during generation); the panel says "We'll automatically save your settings for next time"; every price is in "The paid screen" below |
+| Credits on the Generate button | - | Seen 20.11: **HD Model 55** (with the defaults above, texture included); **Smart Mesh P1.0 Fast 35**; **Smart Mesh P2.0 100** (shown as 0 there: "Trial x2"). Matches the pricing page (Smart Mesh 35, P2.0 +65). **Same on 27.11** for H3.1, P1.0 Fast and P2.0 |
 | Where polycount and topology are set | Model section, General Settings, Topology (P2.0, Quad, Polycount) | |
 | Modes | Text, one picture, multi-view; an Image workspace for making and editing reference pictures | |
 | Multi-view | 2 to 4 pictures: front, left, right, back; no top or bottom view | |
 | Generate Multi-Views | In the Generate Model panel after a picture is uploaded or made; both generators | |
 | Input pictures | 1024 x 1024 or larger advised; below about 512 too little; PNG safer than compressed JPEG; subject at 70 to 90% of the frame | |
-| AI Complete | A toggle at generation for inputs that are not a clean cut-out | |
+| AI Complete | A toggle at generation for inputs that are not a clean cut-out | 27.11: the HD Model switch is now named "Part completion"; its tooltip describes improving the input picture |
 | Edit Mesh | Bottom menu: box over a region, Retry Selection, Save (Smart Mesh) | |
-| 4 generations at once | Subscribers, for the same credit cost | Seen 20.11: Smart Mesh has **"Number of Generation: 1 / 2 / 4"** (members only) beside **one** Topology and Polycount setting, so the four are four tries at the **same** polycount, not a spread of counts. A spread over counts is one paid run per count. Its price for 4 was not shown (the free account opened the upgrade offer, whose headline is "Create Multiple Smart Mesh Variations at Once") |
-| Plans (upgrade offer, 20.11) | - | Max: 25,000 credits a month, $45 a month billed yearly ($540), "50% off"; Pro: 3,000 credits, $10 a month billed yearly. Max lists: Agentic Canvas 50% off AI 3D Lab credits, 100 concurrent tasks, batch-generate up to 30 models, permanent edit history, unlimited free retries and storage, unlimited batch exports and DCC Bridge |
-| The account read on 20.11 | - | A **free-plan** account (160 credits; banner "Upgrade to unlock Smart Mesh & Multi-Views"). A paid plan has not been read yet (the pass below) |
-| Free retries | None on Free, 3 on Pro, unlimited on Max and Team. What counts as a retry is not defined | |
+| 4 generations at once | Subscribers, for the same credit cost | Seen 20.11 (free account): "Number of Generation: 1 / 2 / 4" beside one Polycount setting. **Seen 27.11 (Max): P2.0 only** (P1.0 Fast has no such choice). The button shows the **same price for 1, 2 and 4** (100 for P2.0). Under it, **"Customize Poly Counts"** opens the Topology panel, whose switch **"Use Same Polygon Count"** (on by default) turned off gives **Model 01 to Model 04 a polycount each** (500 to 25,000 apiece), still 100 credits. So one run of 4 can be four tries at one count **or a spread of four counts**. The 20.11 reading ("a spread is one paid run per count") was the free account's view and is replaced |
+| Plans (upgrade offer, 20.11) | - | Max: 25,000 credits a month, $45 a month billed yearly ($540), "50% off"; Pro: 3,000 credits, $10 a month billed yearly. Max lists: Agentic Canvas 50% off AI 3D Lab credits, 100 concurrent tasks, batch-generate up to 30 models, permanent edit history, unlimited free retries and storage, unlimited batch exports and DCC Bridge. **27.11 plans page:** "Plans" below |
+| The account read on 20.11 | - | A **free-plan** account (160 credits; banner "Upgrade to unlock Smart Mesh & Multi-Views"). **27.11: a Max plan** was read, every panel (the paid screen below) |
+| Free retries | None on Free, 3 on Pro, unlimited on Max and Team. What counts as a retry is not defined | 27.11 plans table: Free retry "3" (Pro), "Unlimited" (Max, Team). The Retry button itself shows only on a model the user generated: not read yet |
 | Failed generation | Credits returned within an hour | |
 | Edit history | 1 day Free, 7 days Pro, permanent Max and Team | |
 | Credit prices (pricing page) | HD Generate 15 (Ultra +15, parts +30, texture +10, HD texture +10, quad +5); Smart Mesh 35 (P2.0 +65); Segmentation 5 (+5 a completed part); Retopology 5 (quad +5, Smart Lowpoly +30); Texture 10 (style reference +5, PBR +5, HD +10); Auto Rig 20 | |
 | Credit prices (help page) | Generate 25, Segmentation 40, Retopology 5, Texture 10, Auto Rig 20, with similar add-ons | |
 | Plans | Free 200 credits; Pro 3,000; Max 25,000; Team 90,000. Web-app credits are not API credits | |
 | 8K textures | Max and Team: unlimited access | |
-| Image generation inside Tripo | Models: Nano Banana, Nano Banana Pro, Nano Banana 2, GPT Image 2, Midjourney (Free: Nano Banana only). Cost: standard credits on Pro; **20 free a day, then 80% off** on Max; free on Team. "Unlimited access" on the plan cards means access to the models, not free generations | |
+| Image generation inside Tripo | Models: Nano Banana, Nano Banana Pro, Nano Banana 2, GPT Image 2, Midjourney (Free: Nano Banana only). Cost: standard credits on Pro; **20 free a day, then 80% off** on Max; free on Team. "Unlimited access" on the plan cards means access to the models, not free generations | **27.11 (Max):** GPT Image 2, GPT Image 2.5, Nano Banana Pro, Nano Banana 2 (default), Nano Banana, Midjourney v8.2. A run of 4: GPT Image 2, 2.5 and Nano Banana Pro **80**, Nano Banana, Nano Banana 2 and Midjourney **40**, each shown struck through to **0** with a **"Free 0/1000"** badge; the plans table says Max has "Free monthly generations + 80% off thereafter", so about 1,000 free images a month. Prompt up to 10,000 characters; ratios 1:1, 16:9, 9:16, 4:3, 3:4; 1 to 4 images; a 4K Resolution switch. The count buttons did not change with an empty prompt, so the price per picture was not read |
 | A custom or trained style | None found: Tripo does not train a model on the user's art; "enhanced custom style creation tools" are listed as planned. What exists: a style reference picture on the texture step, image-to-image with a picture attached, a consistency image model (Flux Kontext) in the image tool's model list on some accounts, and preset stylization of a finished model (Lego, Voxel, Voronoi) | |
 | The image tool's results | Seen on the user's screen, 19.11.2026: Nano Banana returns three variations of one prompt; it rendered a shaded 3D look with a soft ground shadow although the prompt asked for flat colour and no shadow; a view made without the first picture attached came out as a different creature | yes |
 | Agentic Canvas | A node workflow in Tripo Studio with an Agent that plans it: reuse with new inputs, batch runs, AI 3D Lab (inspect, repair, assemble parts, add detail); planning free, nodes at normal prices (help pages, read 19.11) | |
@@ -35,34 +35,95 @@ Tripo changes its models, names and prices often, and its own pages disagree wit
 | Multi-view images | Tripo's own multi-view generation is "specially trained for 3D assets"; in Image Gen after an image, HD Model and Smart Mesh | |
 | Pose for characters | A-pose for placement, T-pose for rigging | |
 | Text to motion | Seen on the user's screen, 19.11.2026: a banner "New: Humanoid Rigging & Text2Motion". So a described movement can be asked of Tripo for humanoid skeletons; nothing seen for animals or other bodies | yes (the banner only) |
-| The cheapest image route on the user's plans | To be filled: which model is free or unlimited, on which tool, until when | |
+| The cheapest image route on the user's plans | To be filled: which model is free or unlimited, on which tool, until when | 27.11 (Max): every image model is free inside Tripo up to the "Free 0/1000" count. A project that makes its pictures elsewhere for style reasons keeps doing so; Tripo's tool stays useful for the 3D templates (T Pose, 3D Enhance, Character Completion) |
 | Rig types (developer docs) | Biped, quadruped, hexapod, octopod, avian, serpentine, aquatic, others | |
-| Export | GLB, FBX, OBJ, USDZ, STL, 3MF; Y-up; GLB may triangulate quads | |
+| Export | GLB, FBX, OBJ, USDZ, STL, 3MF; Y-up; GLB may triangulate quads | 27.11, the Export dialog: File Name; Format **USD, FBX, OBJ, STL, GLB, 3MF**; Texture Resolution (the model's own, e.g. "8k Current"); **Size** in m, mm, cm or inch as W x D x H; "Send to" (DCC Bridge); Export. No pivot setting was shown |
 | DCC Bridge | Blender 4.1+, Godot 4.6+, Unity 2021.3+, Unreal 5.4+, Maya, 3ds Max, others; needs Chrome, Edge or Opera | |
 | Text prompt limits (developer docs) | 1,024 characters; negative prompt 255 | |
 
-## The paid-plan screen pass (the next read of the user's Tripo)
+## The paid screen (a Max plan), read 27.11.2026
 
-On 20.11 only a free-plan account was read, and most info icons were not opened. When the paid plan is bought, read the whole screen again, read-only (nothing that spends credits without the user's word):
+Read-only, every panel, every "?" tooltip, every badge; nothing was generated. A struck-through price with 0 beside it is a free trial or allowance, so the struck number is the normal price.
 
-**How to read:** hover every "?" and "i" icon and copy its tooltip; read every badge (New, Trial x2, Members only, Beta, a struck-through price); for every greyed option, read why it is greyed; read placeholders and empty-state lines; open every menu and scroll it to its end; after each setting change, read the price on the Generate button; read the small print of banners and pop-ups. Write each fact into the table above with the date.
+**How to read it again:** hover every "?" and "i" icon and copy its tooltip; read every badge (New, Trial x2, Members only, Beta, a struck-through price); for every greyed option, read why; open every menu to its end; after each setting change, read the price on the button; put every setting back afterwards (Tripo saves the panel's settings for next time).
 
-**What to read:**
-1. The plan: its name, credits left, renewal date, what the account page says about free retries, edit history, 8K, image generations a day.
-2. Generate Model, both tabs: the four input icons above the upload box (one picture, multi-view, text, and the fourth), and what each changes on the panel.
-3. HD Model, Geometry & Texture: the tooltip of each switch (Ultra Mesh Quality, AI Complete, Texture, Texture Quality, Remove Lighting, PBR, Topology, Polycount), Generate in Parts, 8K Texture, Privacy; the price with texture off, PBR off, 2K, triangles, a low polycount.
-4. Smart Mesh: P2.0 and P1.0 Fast tooltips; the price with Number of Generation 1, 2 and 4; Topology's tooltip; whether a Texture choice appears on the paid plan.
-5. "Generate Image for 3D" (the Image workspace): its models and their prices, the free-a-day count, the templates (3D Enhance among them), Generate Multi-Views and its price.
-6. The left rail: Segment, Retopo, Smart UV, Texture, Rig: each panel's options, tooltips and prices. Texture's style reference, alignment and remove lighting settings.
-7. After a model exists (the user's first real run): the Retry button and its price, Edit Mesh, the export dialog (formats, pivot, scale), DCC Bridge.
-8. Agentic Canvas: the node list, each node's price, AI 3D Lab's tasks and prices, batch.
-9. The header's banners and the "New" items (Smart UV, Humanoid Rigging & Text2Motion, Smart Mesh P2.0): what each says.
+### Generate, HD Model
+
+| AI Model | Its line | Button, default settings | What differs |
+|---|---|---|---|
+| H3.5 Preview (New) | "True 3D Fidelity": "faithful forms, defined geometric details, and clean surfaces for 3D printing and game asset workflows" | **60** (struck: 130) | No Topology choice; Polycount 500 to **5,000,000**; Ultra Mesh Quality on |
+| H3.1 | "Refined & Reliable"; "High-fidelity reconstruction of geometry and textures" | **55** | Topology Quad or Triangle; Polycount 500 to 2,000,000 (Quad: 500 to 50,000) |
+| H3.0 | "Fast & Balanced" | **40** | No Ultra Mesh Quality switch; Topology; up to 2,000,000 |
+| H2.5 | "Legacy" | **40** | As H3.0 |
+
+H3.1's price, setting by setting (default 55 = Ultra on, texture 4K, Remove Lighting on, PBR on, triangles): Ultra Mesh Quality off **40** (Ultra is +15); Texture off **30**; 2K texture **45**; PBR off **50**; Remove Lighting off **50**; Quad **60**; 8K texture **65**; Generate in Parts **60**; Part completion on: no change. With **8K Texture (Trial x1)** on by default, the button showed "70 -> 0" for H3.5: the first 8K run is free.
+
+Tooltips: **Ultra Mesh Quality** "Ultra: Maximum detail, realistic models. Standard: Fast & balanced quality." **Part completion** (headed "Upscale") "Automatically improves your input image during generation to get better model results. Minor adjustments may be applied while preserving overall consistency." **Texture Quality** "2K standard quality, 4K high-detail textures, 8K exceptional resolving power." **Remove Lighting** "Reduce the impact of environmental lighting to create more consistent textures across different scenes." **PBR** "Create PBR materials with physically accurate reflectance properties." **Topology** "Quad: Better for edits & animation. Triangle: More detail preservation." **Generate in Parts** (Members Only, Trial x1) "Generate separate parts for easier editing. Balanced: 6-15 parts." **Privacy** Public / Private / Sharing Only (only you, others through a link; the default).
+
+### Generate, Smart Mesh
+
+| AI Model | Button | Topology and count | Number of Generation |
+|---|---|---|---|
+| P2.0 (Trial x2) | **100** (two free tries) | Quad only, 500 to 25,000 | **1 / 2 / 4, same price** (New). "Customize Poly Counts": "Use Same Polygon Count" on = one count for all; off = Model 01 to 04, one count each |
+| P1.0 - Fast | **35** | Triangle only, 500 to 20,000 | not offered |
+
+Tab tooltip: "Smart Mesh P2.0: Clean, editable quad topology, ready for games and web apps." Empty-state line: "Generate Topo-Ready Mesh in Seconds! Now Editable - refine any area."
+
+### Inputs (both tabs)
+
+Four icons: **Image to Model**; **Multi-view Images to 3D** (slots Front, Left, Right, Back); **Batch Images to 3D** ("Upload - up to 30"); **Text to Model** (up to 1,000 characters, a T-Pose switch, an Inspiration button). Pictures JPG, PNG or WEBP up to 20 MB. The upload box's "Image Tips" tooltip names the three bad inputs: **"Too Flat (2D)", "Messy Background", "Subject Incomplete"**. The price is the same for every input mode.
+
+### Generate Image for 3D (the Image tool)
+
+Models and prices: the table row "Image generation inside Tripo" above. Templates, each with Tripo's own "Best with": **Character Extraction** (each part in 3D; Nano Banana 2, image input); **Head Extraction** (facial detail; Nano Banana, 1:1, image reference); **T Pose** ("standard T-pose for rigging and animation"; Nano Banana, 1:1, Smart Mesh); **3D Enhance** ("3D style to enhance depth and achieve better 3D results"; Nano Banana, image reference); **Character Completion** (complete missing parts); **Photo to Figure**; **Asset Extraction** (scene elements, 16:9, Smart Mesh); **Variants** ("variations in the same style"; Nano Banana 2); **3D Print-Ready** (white model style). Filters: All, Game, 3D Printing, Style. Generate Multi-Views appears after a picture is uploaded or made: not read.
+
+### The tools on a finished model (left rail)
+
+| Tool | Options | Button |
+|---|---|---|
+| Segment | Custom (segment by description, by colour, Detect) or Auto (Simple 3-6 parts, Balanced 6-15, Detailed 15+). Not for rigged models | **40** (New Function Trial x1) |
+| Part completion | "Automatically complete your segmented model" | after segmenting |
+| Retopology | Quad or Triangle; a Smart Mesh P1.0 switch ("Easier-to-edit low-poly mesh with clean topology") | Quad + Smart Mesh **40** (500 to 10,000); Triangle + Smart Mesh **35** (500 to 20,000); Quad alone **10** (500 to 50,000); Triangle alone **5** (500 to 150,000) |
+| Smart UV | Unwrap UV | **20** (Trial x2) |
+| Texture | Input: one image, multi-views, or text (1,000 characters); "Create Your Own Texture Style": upload a reference picture or a preset (Mecha Pop, classic, Wood); Remove Lighting; Texture Resolution | **2K 10, 4K 20, 8K 30** (8K Trial x1); Remove Lighting free. No alignment setting was shown |
+| Edit (Magic brush) | Gen Mode: describe the new texture for the current view, Creativity Strength (left closer, right more creative); Paint Mode: Brush, Bucket, Eraser, Color Picker | Generate Preview **5**; painting free |
+| Upscale (texture) | 4K (4096) or 8K (8192); "8K Texture (Max Exclusive) - Free Trial" | **20** |
+| PBR | "Generate realistic materials from your model" | **5** |
+| Rig | Humanoid (presets ActorCore, Mixamo, UE5 Mannequin, VRM 1.0 Humanoid, Unity Humanoid Compatible; "Use a T- or A-pose for best results") or Other | **20** |
+| Animate | Text to motion, 1 to 10 s (default 5), 1,000 characters, from video "Coming Soon"; Multi-stage Motion (New); 97 presets (rig first); AI Animation tab | **20** |
+
+Under the viewer: Undo, Redo, Refine, 3D Print, Check Printability, Share, Export; views Solid, Textured, Normal, Unlit, Cartoon, Sketch, Hologram; History.
+
+### Plans (the plans page, 27.11; a Black Friday sale ran until 04.12)
+
+| | Free | Pro | Max | Team |
+|---|---|---|---|---|
+| Price | $0 | $10 a month yearly ($120), $20 monthly | **$36 a month yearly ($432), $90 monthly** | $44 a seat a month yearly, $110 monthly |
+| Credits a month | 200 | 3,000 | **25,000** | 90,000 |
+| Concurrent tasks; batch | 1; - | 10; 10 | 100; 30 | 200; 30 |
+| Edit history; free retries | 1 day; - | 7 days; 3 | permanent; unlimited | permanent; unlimited |
+| Image models | Nano Banana only | all six, standard credits | all six, **free monthly generations, then 80% off** | all six, free |
+| 8K texture | limited | limited | unlimited | unlimited |
+
+Every plan card also says **"Shared credits across Studio and MCP"** and **"Create 3D in your AI Agent with MCP"**, and the Resources menu lists **Tripo CLI** and **Tripo MCP**. This is newer than the 19.11 reading (the GitHub MCP spent API credits, a separate pool): not tested. Credit packs: $10 for 1,000; $100 for 10,000 + 2,000; $500 for 50,000 + 12,000; $1,000 for 100,000 + 30,000.
+
+### Agentic Canvas
+
+Starter templates: Image-to-Parts 3D Printing, White Model Wireframe Diagram, Modular Game Character Assembly, Game Asset Iteration, Draft to Assets, Multi-color 3D Printing Asset, Image to Relief, Clay to HD Models, Variations of Building, Multi-View Game Character and Weapon Set, Custom Relief Refrigerator Magnets, Modular Asset Generation. The node list needs a canvas project: not opened, so as not to create one unasked.
+
+### Still to read
+
+- On the user's first own model: the Retry button and its price, Edit Mesh, Generate Multi-Views and its price.
+- Agentic Canvas's nodes and AI 3D Lab's prices (needs a canvas project).
+- The image tool's price per picture (with a prompt typed).
 
 ## Points to settle by testing
 
 - **Smart Mesh at the budget, or above it and reduced afterwards**, for creatures with thin legs.
 - **Base Smart Mesh or P2.0** for models that will be rigged.
 - **What a free retry covers** on the user's plan: read the cost on the button before pressing.
+- **H3.5 Preview against Smart Mesh** for a game asset: H3.5 says "game asset workflows" but has no topology or low-count setting, so it is a source to reduce, not a finished game mesh.
+- **Four counts in one run** (P2.0, "Use Same Polygon Count" off) against four tries at one count: which holds thin legs better for the same 100 credits.
 - **Whether a text box sits beside a picture** on the user's screen, and what it changes.
 - **Outlines in the design picture:** kept or removed before modelling.
 
@@ -74,5 +135,5 @@ On 20.11 only a free-plan account was read, and most info icons were not opened.
 - Tripo Studio help, read 19.11: "How to Check the Image-to-3D Input Quality" and the Agentic Canvas section (what it is, the Agent, AI 3D Lab, reuse with new inputs, cost).
 - Tripo's YouTube channel (@TripoAI, 370 videos, read 19.11): mostly short feature clips. The ones that show a workflow: "How to Use Tripo Agentic Canvas | Game-Ready Characters & 3D Printing", "From a single image to an animated 3D character", "Production-Ready 3D Assets with Native Quad Topology", "Turn One Concept Image into a Reusable 3D Blockout Kit", "Tripo Texture Update! Higher Quality, Better Alignment & Controllable Lighting", "Rigging & Animation: Game-Ready Motion". Their transcripts could not be read.
 - Tripo's blog: "25 Image to 3D Prompt Tips for Cleaner AI 3D Models".
-- Tripo-Developer/tripo-mcp (GitHub): the official MCP server; it drives Tripo's Blender add-on and spends API credits, a separate pool from the web app's.
-- The middle column was not seen on the user's own screen: a button name or price there is unconfirmed until the right-hand column is filled. The right-hand column's 20.11 readings were made on Tripo Studio's screen itself.
+- Tripo-Developer/tripo-mcp (GitHub, read 19.11): the official MCP server; it drives Tripo's Blender add-on and spent API credits, a separate pool from the web app's. The plans page of 27.11 says credits are now shared across Studio and MCP (see "Plans").
+- The middle column was not seen on the user's own screen: a button name or price there is unconfirmed until the right-hand column is filled. The right-hand column's 20.11 and 27.11 readings were made on Tripo Studio's screen itself (27.11 on a Max plan).

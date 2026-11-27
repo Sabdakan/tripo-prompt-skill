@@ -40,16 +40,19 @@ Worked answers of each kind are in [EXAMPLES.md](EXAMPLES.md).
 8. **Learn.** On a result, follow FEEDBACK.md: fix the input before the prompt, one change per try, the try logged.
 9. **Share.** When the user approves the model, list its shared set (FROM-2D.md) and where it goes, so the rest of the team works from the same pictures.
 
-## Tripo's generators, as its screen showed them (20.11.2026)
+## Tripo's generators, as its screen showed them (27.11.2026, a Max plan)
 
 | Tab | AI Model | Topology | Polycount | Generate button | Texture |
 |---|---|---|---|---|---|
 | Smart Mesh | P1.0 Fast | triangles only | 500 to 20,000 (default 5,000) | 35 credits | none on this panel: a separate Texture step afterwards |
-| Smart Mesh | P2.0 | quads | 500 to 25,000 (default 5,000) | 100 credits | none on this panel: a separate Texture step afterwards |
+| Smart Mesh | P2.0 | quads only | 500 to 25,000 (default 5,000) | 100 credits, the same for 1, 2 or 4 tries | none on this panel: a separate Texture step afterwards |
+| HD Model | H3.5 Preview (new) | none to choose | 500 to 5,000,000 | 60 credits (struck price 130) with texture at 4K | in its Geometry & Texture settings |
 | HD Model | H3.1 | quads or triangles | 500 to 2,000,000 | 55 credits with texture at 4K, PBR and remove lighting | in its Geometry & Texture settings |
+| HD Model | H3.0, H2.5 | quads or triangles | 500 to 2,000,000 | 40 credits | in its Geometry & Texture settings |
 
-- **Smart Mesh is the game asset generator.** P1.0 Fast for anything steady or made of rigid parts; P2.0 for a model that bends. HD Model (H3.1) only for close-up renders, printing, or a detailed source to reduce.
-- **Number of Generation: 1 / 2 / 4** (members) gives that many tries at **one** polycount. A spread over several counts is one paid run per count.
+- **Smart Mesh is the game asset generator.** P1.0 Fast for anything steady or made of rigid parts; P2.0 for a model that bends. HD Model only for close-up renders, printing, or a detailed source to reduce.
+- **Number of Generation: 1 / 2 / 4** (P2.0 only) costs the same for 1, 2 or 4. Its "Customize Poly Counts" panel has a switch, "Use Same Polygon Count": on, the four tries share one count; off, each of Model 01 to 04 gets its own count. So one run can be four tries at one count or a spread of four counts.
+- HD Model's price, setting by setting, and every later tool's price (Segment, Retopology, Smart UV, Texture, Edit, Upscale, PBR, Rig, Animate) are in [MODEL-NOTES.md](MODEL-NOTES.md), "The paid screen".
 - Prices and limits change. The button is the truth: read it, and record anything new in [MODEL-NOTES.md](MODEL-NOTES.md).
 
 ## Standing rules
@@ -65,7 +68,7 @@ Worked answers of each kind are in [EXAMPLES.md](EXAMPLES.md).
 
 ```
 ## <asset> - <project> - <Text to 3D | Image to 3D | Multiview to 3D | Retexture>
-TRIPO CARD  Generator: <Smart Mesh, P1.0 Fast | Smart Mesh, P2.0 | HD Model, H3.1> · Polycount: <inside that model's limit> · Topology: <triangles | quads> · Number of Generation: <1 | 2 | 4, tries at this one count>
+TRIPO CARD  Generator: <Smart Mesh, P1.0 Fast | Smart Mesh, P2.0 | HD Model, H3.5 Preview or H3.1> · Polycount: <inside that model's limit; for a P2.0 spread, the four counts> · Topology: <triangles | quads> · Number of Generation: <1 | 2 | 4 (P2.0), same count or "Use Same Polygon Count" off with the counts>
             Texture: <Smart Mesh: the later Texture step, standard or HD, PBR on/off | H3.1: in Geometry & Texture, 2K/4K/8K, PBR on/off, remove lighting on/off>
             After: <Edit Mesh / parts / rig / nothing> · Export: <format, pivot, bottom> · A try costs: <credits on the button, when known>
 MOTION      <steady | rigid parts: which, turning where | bends: where; who animates it>
@@ -90,8 +93,8 @@ When pictures must be made first, the answer is the picture brief (INPUT-IMAGES.
 - [ ] A model the player can see from every side has four views, and none of them is treated as "the back".
 - [ ] Views are of the same object, pose, scale and light: front, left, right, back. Each view is its own picture file, never several in one picture. They come from Generate Multi-Views first, then Dreamina's Angles tool, then one edit prompt per view. A top view is a check picture, never an input.
 - [ ] A moving asset has its motion card: parts that move are drawn apart with their joints, a model that bends is in a neutral pose on Smart Mesh, P2.0 (quads), and a steady one pays for neither.
-- [ ] The generator fits the use and is named in full: Smart Mesh, P1.0 Fast or P2.0, for a game asset at the polycount it needs; HD Model, H3.1, only for close-up renders, printing or a source to reduce.
-- [ ] The polycount is inside the model's limit (P1.0 Fast 20,000; P2.0 25,000; H3.1 2,000,000). Number of Generation is tries at one count; several counts are several paid runs.
+- [ ] The generator fits the use and is named in full: Smart Mesh, P1.0 Fast or P2.0, for a game asset at the polycount it needs; HD Model (H3.5 Preview or H3.1) only for close-up renders, printing or a source to reduce.
+- [ ] The polycount is inside the model's limit (P1.0 Fast 20,000; P2.0 25,000; H3.1 2,000,000; H3.5 Preview 5,000,000). On P2.0, 4 tries cost the same as 1, at one count or at four counts ("Use Same Polygon Count" off); P1.0 Fast has one try per run.
 - [ ] Text prompts read object, style, material, form, proportions: short keywords, no mood, light or camera words.
 - [ ] Thin parts are thick enough to survive (legs, tails, ears, straps, blades), or are named as a risk.
 - [ ] The card's polycount and texture come from the project's budget and from what its engine material actually uses (no PBR or HD texture the game ignores).
