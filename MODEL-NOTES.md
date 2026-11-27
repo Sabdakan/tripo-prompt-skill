@@ -135,6 +135,16 @@ Read-only: the 39 tools' own descriptions and the free list calls; no task was s
 - **On the screen but not in the tools:** Number of Generation 1/2/4 at one price and per-model polycounts (one call is one task); Ultra Mesh Quality; Part completion (picture upgrade); the Export dialog's Size in m/mm/cm/inch; DCC Bridge; the privacy setting; a Retry button (a repeated idempotency key returns the first task, "never a free retry"); H3.5 Preview. In the tools but not on the screen: P2 with triangles (to 50,000).
 - **The delivered GLB:** the model asset's link is a file whose name says "meshopt" (compressed); check that the target engine imports it, or use the export tool for a plain GLB. A wireframe picture (webp) comes with it. Both links expire after 24 hours.
 - **Pictures:** every model, texture or view call needs an uploaded picture (signed PUT, then the object key); a picture Tripo generated must be downloaded and re-uploaded first.
+- **No prompt edits (checked 27.11):** no tool makes or edits a picture from a prompt (the three image tools take a picture and no prompt: four views, split, upscale), and no tool changes a model's shape by prompt. The only prompt on an existing model is the texture tool's, and it takes a prompt *or* pictures, not both, and repaints the whole model. A design change (fewer holes, another part) is made in the picture with an image tool elsewhere, then the model is made again.
+- **The MCP sees only what the MCP made (27.11):** models made on the Studio website, on the same account and credits, are in none of its task or model lists, and their ids return not_found. To work on one through the MCP, upload its GLB and import it (`tripo_import_model`; its price is not shown anywhere readable). Plan the runs so a model that will be retextured or reworked through the MCP is made through the MCP.
+
+## Magic brush (Edit, on the website), read and tried 27.11.2026
+
+- Left rail **Edit** -> **Magic brush**: Gen Mode and Paint Mode. Gen Mode's box: "Describe the new texture from the current view" (1,000 characters; it starts filled with the model's own prompt); **Creativity Strength** 0 to 1, default 0.6 ("Drag left for a closer match; drag right for more creative textures"); **Generate Preview, 5 credits**.
+- In Gen Mode the brush button under the view is disabled: there is no mask. The preview redraws the whole current view (a picture in the Texture Preview panel, its input kept as a "control" image); after a preview, a brush, an eraser and a size (default 30) appear under the view, to paint the preview onto the model; **Save** keeps it.
+- The view is set with the axis gizmo (top right): clicking an axis snaps the camera to it, and on one model the front faced the gizmo's X. The wheel zooms only when the brush is off.
+- **Tried twice on a model (0.6 and 0.9) to remove painted holes and spread new ones: both previews kept every hole they saw and lost a drawn, inked look; 0.9 came out like a photograph.** So Gen Mode restyles what is there; it does not remove features. It suits a new surface (another material, a colour change), not a change of design.
+- Holes and gaps at game polycounts (about 10,000 triangles) come out as paint or shallow dents, not tunnels; check the bare shape in a clay render before planning a texture fix.
 
 ## Points to settle by testing
 
