@@ -161,6 +161,18 @@ Read-only: the 39 tools' own descriptions and the free list calls; no task was s
 - **Pictures:** every model, texture or view call needs an uploaded picture (signed PUT, then the object key); a picture Tripo generated must be downloaded and re-uploaded first.
 - **No prompt edits (checked 27.11):** no tool makes or edits a picture from a prompt (the three image tools take a picture and no prompt: four views, split, upscale), and no tool changes a model's shape by prompt. The only prompt on an existing model is the texture tool's, and it takes a prompt *or* pictures, not both, and repaints the whole model. A design change (fewer holes, another part) is made in the picture with an image tool elsewhere, then the model is made again.
 - **The MCP sees only what the MCP made (27.11):** models made on the Studio website, on the same account and credits, are in none of its task or model lists, and their ids return not_found. To work on one through the MCP, upload its GLB and import it (`tripo_import_model`; its price is not shown anywhere readable). Plan the runs so a model that will be retextured or reworked through the MCP is made through the MCP.
+- **Re-read 30.11.2026: still the same 39 tools.**
+  - The rig tool takes a skeleton `topology`: biped, quadruped, hexapod, octopod, avian, serpentine, aquatic or others. It also takes a rig convention `spec`: tripo, mixamo, actorcore, unity, unreal or vrm.
+  - Smart low-poly: up to 20,000 triangles or 10,000 quads, with an optional bake of the details.
+  - Remesh: up to 50,000 faces, on an untextured, unrigged whole model only.
+  - Text to motion: 1 to 5 segments.
+  - Texture upscale: 4K or 8K.
+  - Tripo's help page "Getting Started with Tripo Studio MCP" adds what is not in this release:
+    - canvas workflows and embedded plugin pages, so no Agentic Canvas and no AI 3D Lab
+    - free trial attempts and free retries
+    - standard remesh, "the low-poly option is" (a remesh tool is listed all the same; untested)
+    - parts named by description: splitting works by granularity only
+  - Models made through the MCP do not show in Studio's web asset library. The authorization lasts 30 days and renews while used.
 - **The same server from a script (30.11.2026):** an MCP command-line client (mcporter) signed in with its own OAuth grant ("Authorize mcporter (tripo)", personal space) and reached the same account: its model list showed the model the assistant's own connection had made. So a whole chain can run as one command ([CHAIN.md](CHAIN.md)). Found on the way: the upload grant's reply sits under `upload_grant`; Tripo's file server answers 403 to Python's default User-Agent and 200 to a named one; an error comes back as `{code, message, retryable, category, action}`.
 
 ## Magic brush (Edit, on the website), read and tried 27.11.2026
