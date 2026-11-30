@@ -215,9 +215,19 @@ Most fixes are to the picture, not to the words. I will usually answer with a sm
 
 ---
 
+## 8b. Letting the assistant run a model for you (optional)
+
+If Tripo Studio's MCP is connected, the assistant can run a model for you: upload your pictures, make the model, texture it, and save the file into your folder. The whole chain runs as one command from a written plan ([CHAIN.md](CHAIN.md)).
+
+1. You install the client and sign in once.
+2. Before anything runs, it shows you every step with its price and the total. Nothing starts until you say yes.
+3. If the plan changes after your yes (another setting, another picture), it asks again.
+
+Re-running a plan never pays twice.
+
 ## 9. What the skill does not do
 
-- It does not make models or pictures, and it does not operate Tripo.
+- It does not make models or pictures itself. It operates Tripo only through a plan you approved (8b).
 - It knows Tripo's screen only as read on 20.11.2026 (a free-plan account), plus Tripo's own pages. Tell it when your screen shows other names, limits or prices.
 - It does not replace cleanup: small mesh flaws are often quicker to fix in a 3D program, and it will say so.
 - It follows your project's rules on generated models: what may ship, what must be logged or declared.

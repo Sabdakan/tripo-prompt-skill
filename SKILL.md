@@ -63,6 +63,7 @@ Worked answers of each kind are in [EXAMPLES.md](EXAMPLES.md).
 - A fact about Tripo is "per the docs" until the user confirms it on their own Tripo screen; confirmed facts go in [MODEL-NOTES.md](MODEL-NOTES.md).
 - Follow the project's rules for generated models (disclosure, what may ship, asset logs).
 - When the structure is wrong, a new try comes before a longer prompt: results vary between tries.
+- To run models through Tripo Studio's MCP, a chain of steps (upload, model, texture, export, download) runs as one command from a plan the user approved, with its price and fingerprint, rather than as separate tool calls: [CHAIN.md](CHAIN.md).
 
 ## Output format
 
@@ -103,6 +104,6 @@ When pictures must be made first, the answer is the picture brief (INPUT-IMAGES.
 
 ## Files
 
-FROM-2D.md · MOVING.md · INPUT-IMAGES.md · TEXT.md · SETTINGS.md · FEEDBACK.md · MODEL-NOTES.md · EXAMPLES.md · PROJECT-NOTES.md (the user's own projects; it may not exist)
+FROM-2D.md · MOVING.md · INPUT-IMAGES.md · TEXT.md · SETTINGS.md · FEEDBACK.md · MODEL-NOTES.md · EXAMPLES.md · CHAIN.md (scripts/tripo_chain.py) · PROJECT-NOTES.md (the user's own projects; it may not exist)
 [MANUAL.md](MANUAL.md) is the user's guide to this skill. Read it only when they ask how to use the skill; keep it true when the skill changes.
 Works with the `dreamina-prompt` skill when installed: this skill says what the picture must be, that skill writes the prompt for it.

@@ -1,0 +1,31 @@
+{
+  "name": "garden-shed v1",
+  "base_dir": ".",
+  "steps": [
+    {
+      "id": "model",
+      "tool": "tripo_multiview_to_model",
+      "credits": 55,
+      "args": {
+        "family": "hd",
+        "model_version": "v3.1-20260211",
+        "texture": true,
+        "texture_quality": "standard",
+        "delight": true,
+        "pbr": false
+      },
+      "upload": {
+        "front": "to-tripo/01-front.png",
+        "left": "to-tripo/02-left.png",
+        "right": "to-tripo/03-right.png",
+        "back": "to-tripo/04-back.png"
+      }
+    },
+    {
+      "id": "glb",
+      "save": "model",
+      "from": "model",
+      "to": "3d/garden-shed_h31_v1.glb"
+    }
+  ]
+}
