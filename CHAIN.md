@@ -63,6 +63,31 @@ Tripo's tools cannot read the balance or cap spending. The plan's credits are th
   | 1 | any other error | |
 - Never poll: run the command once, in the foreground or in the background, and read its result.
 
+## Tripo's rules for this (read 30.11.2026: Terms and Acceptable Use Policy, both last updated 13.11.2026)
+
+**Allowed:**
+- The AUP (section 6) forbids "automated means (such as scraping, crawling or bots)". It makes an exception for access "through our officially provided API, CLI or other tools expressly authorized by us, in accordance with the applicable documentation". The Studio MCP is such a tool.
+- Tripo's help page "Getting Started with Tripo Studio MCP" says "Any agent that can connect to a remote MCP server should work". It also says several agents may be connected, "each one authorizes separately", all on one credit pool.
+- The consent page itself offers a "Local client (dynamically registered)".
+- The Terms (5.2) say the ownership rules "also apply to User Assets generated or created through automated workflows".
+
+**Follow the server's own instructions:** one task at a time within the plan's slots, one idempotency key per intent, no polling bursts, signed links and upload keys kept out of logs. The script does all of this.
+
+**Not allowed, or risky:**
+- **Clicking Tripo's website by browser automation** (generate, edit, the AI agent features). It is not the official API, CLI or MCP. The AUP also forbids running Agent Features "through scripts or other automated means not expressly authorized". Do website actions by hand.
+- **Removing AI markers.** Never remove or alter "any visible label, visible or non-visible watermark, metadata or other identifier" that marks an output as AI-made (AUP 5, Terms 3.2). Tripo may embed invisible watermarks in exported files. Keep the delivered file as it came, beside any fitted copy. Never strip identifiers on purpose. Disclose AI use where the law or a store requires it.
+- **Sharing access.** Never share the account, its credentials or its keys (Terms 2.1(b), 3.2; AUP 6). The mcporter sign-in is the account holder's own, on their own machine.
+- **Training on outputs.** No outputs may be used to train an AI model that competes with Tripo.
+
+**Ownership:**
+- Content made during an active paid subscription is the user's, commercial use included. It stays theirs after the plan ends (Terms 5.2.2). Tripo does not train on paid users' inputs or outputs (5.3).
+- Outputs made on the free plan are public by default, and their rights are waived to everyone (5.2.1). Buying a plan later does not change that.
+
+**MCP limits (help page):**
+- Free trial attempts and free retries cannot be used through the MCP, so every redo there is paid.
+- Standard remesh and canvas workflows are not in it.
+- The authorization lasts 30 days and renews itself while used.
+
 ## Facts found while building it (30.11.2026)
 
 - The Studio MCP accepts a client other than the assistant's own app. mcporter registered itself, and the consent page named it "mcporter (tripo)".
