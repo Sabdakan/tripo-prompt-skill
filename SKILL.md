@@ -1,6 +1,6 @@
 ---
 name: tripo-prompt
-description: Prepares everything a Tripo (Tripo3D, Tripo Studio) 3D model needs before the user generates it - the input picture spec (single view or front/left/back/right views, with a prompt to make them), the text prompt and negative prompt for text-to-3D, the texture prompt, and a Tripo card of settings (generator and AI model, polycount, topology, texture, rig, export) - and reads the result to say what to change. Use when the user asks for a Tripo prompt, a 3D model prompt, pictures or views for image-to-3D or multiview-to-3D, Tripo settings for a prop, building, vehicle, creature or character, a retexture, a rig, or reports or shows how a Tripo model came out. Prompts and settings only: this skill generates no art and no models.
+description: Prepares everything a Tripo (Tripo3D, Tripo Studio) 3D model needs before the user generates it - the input picture spec (single view or front/left/back/right views, with a prompt to make them), the text prompt and negative prompt for text-to-3D, the texture prompt, and a Tripo card of settings (generator and AI model, polycount, topology, texture, rig, export) - and reads the result to say what to change. Use when the user asks for a Tripo prompt, a 3D model prompt, pictures or views for image-to-3D or multiview-to-3D, Tripo settings for a prop, building, vehicle, creature or character, a retexture, a rig, or reports or shows how a Tripo model came out. Also, with or without Tripo, the work after generation in Blender: fixing a model (levelling, splitting, scraps, holes), building a complicated model part by part and joining it, rigging mechanisms and creatures, crews working a machine, clean-motion checks, game-size and Flat copies (BLENDER.md). It generates no art itself.
 ---
 
 # Tripo prompt writer
@@ -25,6 +25,7 @@ The user makes every model themselves in Tripo. This skill prepares the inputs a
 | "Which model, what polycount, can I redo it, what does it cost" | Settings and cost | [SETTINGS.md](SETTINGS.md) |
 | They say or show how a model came out | Result | [FEEDBACK.md](FEEDBACK.md) |
 | The first model ever for a project | Setup, then the job | [FEEDBACK.md](FEEDBACK.md), "First time for a project" |
+| A made model to fix, rig, animate, check or reduce in Blender (from Tripo or not); a complicated building to make part by part; a crew to put at work on a machine | Blender | [BLENDER.md](BLENDER.md) |
 
 Worked answers of each kind are in [EXAMPLES.md](EXAMPLES.md).
 
@@ -104,6 +105,6 @@ When pictures must be made first, the answer is the picture brief (INPUT-IMAGES.
 
 ## Files
 
-FROM-2D.md · MOVING.md · INPUT-IMAGES.md · TEXT.md · SETTINGS.md · FEEDBACK.md · MODEL-NOTES.md · EXAMPLES.md · CHAIN.md (scripts/tripo_chain.py) · PROJECT-NOTES.md (the user's own projects; it may not exist)
+FROM-2D.md · MOVING.md · BLENDER.md · INPUT-IMAGES.md · TEXT.md · SETTINGS.md · FEEDBACK.md · MODEL-NOTES.md · EXAMPLES.md · CHAIN.md (scripts/tripo_chain.py) · PROJECT-NOTES.md (the user's own projects; it may not exist)
 [MANUAL.md](MANUAL.md) is the user's guide to this skill. Read it only when they ask how to use the skill; keep it true when the skill changes.
 Works with the `dreamina-prompt` skill when installed: this skill says what the picture must be, that skill writes the prompt for it.

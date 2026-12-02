@@ -225,6 +225,16 @@ If Tripo Studio's MCP is connected, the assistant can run a model for you: uploa
 
 Re-running a plan never pays twice.
 
+## 8c. After the model is made: Blender (with or without Tripo)
+
+Ask for this part when a model is made (by Tripo or anything else) and has to become a finished game asset: "fix this model", "rig the mechanism", "put the crew at work", "make the game-size copy", "build this building part by part". The rules are in [BLENDER.md](BLENDER.md). The short of them:
+
+- everything moves like the real world, and nothing that moves gaps or scratches (checked before every video);
+- every asset is detailed, the detail put into the pictures first;
+- a fault is fixed on the model, measured first, never by making the model again from new pictures;
+- a complicated building is made part by part, each its own model, then joined, its joints the same size;
+- you see every change (stills first, then a captioned video) and nothing goes into the game before your yes.
+
 ## 9. What the skill does not do
 
 - It does not make models or pictures itself. It operates Tripo only through a plan you approved (8b).

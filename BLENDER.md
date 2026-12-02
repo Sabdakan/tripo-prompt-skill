@@ -1,0 +1,109 @@
+# After the generator: fixing, building, rigging and checking 3D models in Blender
+
+This part works with or without Tripo: it applies to any 3D model that has to become a finished, moving game asset.
+Blender runs headless (`blender -b --factory-startup --python script.py -- args`); every step is a script, so it can be
+run again from the start and reviewed. The user checks every change by eye; nothing enters the game before they
+approve it.
+
+## The rules
+
+1. **Everything works like the real world.** Ropes pull and wind onto drums, bearings roll, hinges turn on pins,
+   wheels turn by the distance they cover, loads are carried, pushed or thrown along true arcs. Nothing passes
+   through anything, floats, slides without stepping, or lags behind what carries it.
+2. **Nothing that moves gaps or scratches.** A bending part is one skinned mesh; a rigid part is weighted wholly to
+   its own bone; parts that turn together are cut free together; hinges sit at the real pivots. Run the clean-motion
+   checks (below) before every video.
+3. **Every asset is detailed.** Detail goes into the pictures and views first (stone cracks, wood grain, rope
+   strands), then into the model's texture from those views. A text-only retexture does not add detail.
+4. **Edit the model; never rebuild it from new pictures** to fix a fault. A fault is cut, filled, moved or replaced
+   on the model itself.
+5. **Measure before patching.** Before changing a surface, measure it: ray-cast height maps, cross-section profiles,
+   nearest-point distances. A patch laid by guessed numbers sits beside the real shape. Follow the measured surface.
+6. **Complicated buildings are made part by part, then joined.** Each part is its own model (its own pictures, views
+   and generation): it comes out cleaner and can move on its own. Parts that meet share their sizes at the joint, so
+   they join without seams; parts that move are separate meshes with their own bones.
+7. **One generation, one picture at a time;** four separate view pictures for anything seen from every side.
+
+## Building from parts
+
+- **Plan the parts** before any picture: which parts move (each its own model or its own cut piece), which are fixed,
+  and where each joint is. Write the joint sizes down: an opening's width and height, a peg's diameter.
+- **Make each part** through the usual chain (picture, four views, 3D). Keep the scale of all parts the same from
+  the start: one unit of measure across the set.
+- **Join in Blender:** stand each part level, measure its joint faces, scale the parts so the joints match, place
+  them so the joint faces touch, then weld or overlap them by a hair (never a gap you can see between).
+- **Kits that repeat** (tunnels, walls, fences, roads): every piece's ends have the same cross-section, centred on
+  the piece's own axis, at lengths on a fixed grid, so any piece snaps to any other. Check by placing pairs end to end
+  and looking for steps or holes.
+
+## Fixing a generated model
+
+- **Stand it level first** (generators often tilt a model): find its base or its main axis and turn it upright.
+- **Split merged parts:** cut by planes or by the parts' own groups; a part generated in one with its neighbour is cut
+  free before rigging.
+- **Remove scraps** (stray strips, flakes, a stone stuck to a strap): find them by position, size or texture colour,
+  delete, and close the holes.
+- **Close holes:** fill the opening, then give the new faces the texture of **one** spot of the surrounding surface
+  (reading across texture-atlas charts smears streaks).
+- **Weld before you judge connectivity:** exported meshes keep one corner copy per face; weld by distance before
+  counting islands or decimating.
+- **Replace broken repeats with copies of the best one** (balls of a bearing, teeth, bolts).
+- **Mirror a good half** over a broken one when the object is symmetric (a leg, an abdomen).
+
+## Rigging a mechanism
+
+- **One skinned mesh, a bone per moving piece,** each piece weighted 1 to its bone; numbered chains for ropes.
+- **Real pivots:** a turning part's bone sits on its axle; a lever turns about its pin, not its middle; a turret turns
+  about the centre of its bearing.
+- **Bearings:** the balls ride a cage that turns at half the turntable's angle and spin by the distance rolled.
+- **Ropes:** one chain of bones along the rope's true path, straight in the open and wound on the drum as it winds;
+  the drum turns by the rope taken up over its radius; joints between rope pieces lie on the drum, never in the open.
+- **Clips** (24 fps): idle, and one clip per action (fire, reload, turn, walk ...), each starting and ending on the
+  same rest pose so they loop and chain. The game's numbers go in the GLB's extras: bones, axes, pivots, timings,
+  sockets, ranges (an aim range, a release time).
+
+## Creatures
+
+- Auto-rig, then check every leg: a short or curled leg is replaced by its mirrored partner; stray weights are moved
+  to the right bone.
+- Clips: idle, walk, bite, carry and any work clips; antennae always moving; a walk's speed is set by its stride, so
+  feet never slide.
+- A lighter crowd copy (a few thousand triangles) for crews and swarms: same bones, clips and extras.
+
+## Crews: creatures working a machine
+
+- **Size them to the machine's spaces:** measure where each one must stand and what it must reach; one size for all.
+- **Place each on the measured surface**, facing its work; a crew member on a turning part is a child of that part's
+  bone; one on the ground is not, and walks to follow.
+- **Sync each to the machine's own clip:** a cranker's legs follow the crank's angle; a pusher walks as the turntable
+  turns, its legs stepping by the distance covered (backward when it pulls).
+- **Carry, push, toss:** a pushed object rolls by distance over radius; a carried one is held at the jaws; a tossed
+  one flies a true arc; where an object comes to rest is computed (the lowest free place, clear of every part).
+- **Timing:** everyone back at their place at each clip's end; a longer clip if the work needs it, the machine
+  holding its last pose.
+- **One GLB:** every armature's clip of the same name exported as one clip (NLA tracks named by clip).
+
+## The checks (before every video)
+
+- **Piece against piece:** play every clip and count, for each pair of pieces, the triangles that cut into each
+  other; only the contacts present at rest are allowed.
+- **Crew against machine:** every crew mesh and every carried object against every piece of the machine; feet on
+  the floor are listed apart.
+- **Read back what you exported:** triangles, bones, clips and extras the same as intended.
+- **Look:** a contact sheet of key frames first, then the video: the game's camera plus close views of each moving
+  part, captioned.
+
+## Game copies
+
+- **Game size:** reduce piece by piece (never weld or collapse across pieces that move apart) to the budget; the
+  parts seen close or checked most (ropes, straps, small moving parts) keep a bigger share. Same bones, clips and
+  extras. Compare stills of the full and reduced models from the game's camera.
+- **Flat copy** where the game wants faceted shading: same triangles, every face its own normal.
+- **Finals** go in a `final` folder with their video; older versions are moved aside, not deleted.
+
+## Traps
+
+- The glTF importer adds a hidden bone-shape sphere: work only on the skinned meshes.
+- In Blender 4.4 and later an action has slots: when playing an imported clip, set each object's slot.
+- An action's frame range must cover its keys, or the export stops the clip early.
+- Python's `-c` and piped input may be blocked by the user's hooks: write scripts to files.
