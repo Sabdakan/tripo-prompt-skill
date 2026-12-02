@@ -100,6 +100,14 @@ approve it.
   extras. Compare stills of the full and reduced models from the game's camera.
 - **Flat copy** where the game wants faceted shading: same triangles, every face its own normal.
 - **Finals** go in a `final` folder with their video; older versions are moved aside, not deleted.
+- **One material, one picture per model** where the game's drawing allows only one: bake a model of many parts and
+  materials into one atlas before it goes to the game.
+- **Picture size by screen size, not by habit:** a model seen small on screen needs 1K-2K, not 4K; the game stores it
+  compressed (BC1 for opaque colour, BC7 for alpha or fine paint) with mipmaps. Keep the 4K masters.
+- **Clips start at time 0:** Blender keys from frame 1, and the glTF exporter writes that as 1/24 s unless the
+  clips are slid to zero (the exporter's "slide to zero" setting), so a loop runs one frame long and feet slide.
+- **A gate before the game:** one read-only check of every final file (materials and pictures, picture sizes, first
+  key at 0, weights per vertex, triangle budget, the extras present, no mesh compression the game cannot read).
 
 ## Traps
 
