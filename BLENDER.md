@@ -103,6 +103,15 @@ approve it.
 
 ## Traps
 
+- A generated tunnel, pipe or doorway may be hollow only a little way in from each end and solid behind: test with
+  rays down its axis before calling it open, then cut the passage through (its arch measured inside the opening).
+- Generated views drift when the front picture is ambiguous (a junction seen end-on came back with an arm standing up
+  like a chimney): check every generated view against the design before spending on the model. A piece that can be
+  built from an approved piece (a junction from a straight, a long piece from short ones) is built in Blender instead:
+  free, and its joints match by construction.
+- A boolean cutter run past a piece's end can leave its own end cap standing there: end cuts inside a hollow part.
+- Generators scale each model to a fixed size (about 1 m on its longest side): parts that must join are matched in
+  Blender by their joint sizes, never by trusting the scale they came in.
 - The glTF importer adds a hidden bone-shape sphere: work only on the skinned meshes.
 - In Blender 4.4 and later an action has slots: when playing an imported clip, set each object's slot.
 - An action's frame range must cover its keys, or the export stops the clip early.
