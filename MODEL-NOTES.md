@@ -7,7 +7,7 @@ Tripo changes its models, names and prices often, and its own pages disagree wit
 | Fact | Per Tripo's pages (read 2026-11-19) | Confirmed by the user |
 |---|---|---|
 | Generators in Tripo Studio | HD Model (H3.1, up to 2M polygons, minutes) and Smart Mesh (game assets, about 5,000 by default, seconds); Smart Mesh P2.0 as an add-on (quads) | Seen 20.11 (a free-plan account): tabs **HD Model** and **Smart Mesh**. HD Model's AI Model list shows H3.1 "Best Quality". Smart Mesh's list: **P2.0** and **P1.0 · Fast**. **Seen 27.11 (a Max plan):** HD Model's list is **H3.5 Preview** (New, "True 3D Fidelity"), **H3.1** "Refined & Reliable", **H3.0** "Fast & Balanced", **H2.5** "Legacy"; Smart Mesh's is still P2.0 and P1.0 - Fast. Prices and settings per model: "The paid screen" below |
-| Smart Mesh range | 500 to 50,000 triangles; P2.0 quads 500 to 25,000 | Seen 20.11 and again 27.11: **P1.0 Fast: triangles only (Quad greyed), 500 to 20,000, default 5,000. P2.0: quads only (Triangle greyed), 500 to 25,000, default 5,000.** The Smart Mesh panel has no texture settings: texture is the later Texture step |
+| Smart Mesh range | 500 to 50,000 triangles; P2.0 quads 500 to 25,000, and since 05.12 triangles 500 to 50,000 | Seen 20.11 and again 27.11: **P1.0 Fast: triangles only (Quad greyed), 500 to 20,000, default 5,000. P2.0: quads only (Triangle greyed), 500 to 25,000, default 5,000.** **Seen 05.12.2026 (Max): P2.0's Topology panel offers Quad and Triangle; with Triangle the slider runs 500 to 50,000** (the Quad limit not re-read). The Smart Mesh panel has no texture settings: texture is the later Texture step |
 | HD Model settings (Geometry & Texture) | - | Seen 20.11, defaults: Ultra Mesh Quality on, AI Complete off, Texture on, Texture Quality 2K / **4K** / 8K (8K members, "Trial x1"), Remove Lighting on, PBR on, Topology Quad / Triangle, Polycount 500 to 2,000,000 (set to 2,000,000). Members only: Generate in Parts, 8K Texture. **27.11:** the "AI Complete" switch now reads **"Part completion"** (its tooltip, headed "Upscale", says it improves the input picture during generation); the panel says "We'll automatically save your settings for next time"; every price is in "The paid screen" below |
 | Credits on the Generate button | - | Seen 20.11: **HD Model 55** (with the defaults above, texture included); **Smart Mesh P1.0 Fast 35**; **Smart Mesh P2.0 100** (shown as 0 there: "Trial x2"). Matches the pricing page (Smart Mesh 35, P2.0 +65). **Same on 27.11** for H3.1, P1.0 Fast and P2.0 |
 | Where polycount and topology are set | Model section, General Settings, Topology (P2.0, Quad, Polycount) | |
@@ -64,7 +64,7 @@ Tooltips: **Ultra Mesh Quality** "Ultra: Maximum detail, realistic models. Stand
 
 | AI Model | Button | Topology and count | Number of Generation |
 |---|---|---|---|
-| P2.0 (Trial x2) | **100** (two free tries) | Quad only, 500 to 25,000 | **1 / 2 / 4, same price** (New). "Customize Poly Counts": "Use Same Polygon Count" on = one count for all; off = Model 01 to 04, one count each |
+| P2.0 (Trial x2) | **100** (two free tries) | Quad, 500 to 25,000; since 05.12 also Triangle, 500 to 50,000 | **1 / 2 / 4, same price** (New). "Customize Poly Counts": "Use Same Polygon Count" on = one count for all; off = Model 01 to 04, one count each |
 | P1.0 - Fast | **35** | Triangle only, 500 to 20,000 | not offered |
 
 Tab tooltip: "Smart Mesh P2.0: Clean, editable quad topology, ready for games and web apps." Empty-state line: "Generate Topo-Ready Mesh in Seconds! Now Editable - refine any area."

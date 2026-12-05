@@ -46,7 +46,7 @@ Worked answers of each kind are in [EXAMPLES.md](EXAMPLES.md).
 | Tab | AI Model | Topology | Polycount | Generate button | Texture |
 |---|---|---|---|---|---|
 | Smart Mesh | P1.0 Fast | triangles only | 500 to 20,000 (default 5,000) | 35 credits | none on this panel: a separate Texture step afterwards |
-| Smart Mesh | P2.0 | quads only | 500 to 25,000 (default 5,000) | 100 credits, the same for 1, 2 or 4 tries | none on this panel: a separate Texture step afterwards |
+| Smart Mesh | P2.0 | quads, or triangles (seen 05.12) | quads 500 to 25,000, triangles 500 to 50,000 (default 5,000) | 100 credits, the same for 1, 2 or 4 tries | none on this panel: a separate Texture step afterwards |
 | HD Model | H3.5 Preview (new) | none to choose | 500 to 5,000,000 | 60 credits (struck price 130) with texture at 4K | in its Geometry & Texture settings |
 | HD Model | H3.1 | quads or triangles | 500 to 2,000,000 | 55 credits with texture at 4K, PBR and remove lighting | in its Geometry & Texture settings |
 | HD Model | H3.0, H2.5 | quads or triangles | 500 to 2,000,000 | 40 credits | in its Geometry & Texture settings |
@@ -96,7 +96,7 @@ When pictures must be made first, the answer is the picture brief (INPUT-IMAGES.
 - [ ] Views are of the same object, pose, scale and light: front, left, right, back. Each view is its own picture file, never several in one picture. They come from Generate Multi-Views first, then Dreamina's Angles tool, then one edit prompt per view. A top view is a check picture, never an input.
 - [ ] A moving asset has its motion card: parts that move are drawn apart with their joints, a model that bends is in a neutral pose on Smart Mesh, P2.0 (quads), and a steady one pays for neither.
 - [ ] The generator fits the use and is named in full: Smart Mesh, P1.0 Fast or P2.0, for a game asset at the polycount it needs; HD Model (H3.5 Preview or H3.1) only for close-up renders, printing or a source to reduce.
-- [ ] The polycount is inside the model's limit (P1.0 Fast 20,000; P2.0 25,000; H3.1 2,000,000; H3.5 Preview 5,000,000). On P2.0, 4 tries cost the same as 1, at one count or at four counts ("Use Same Polygon Count" off); P1.0 Fast has one try per run.
+- [ ] The polycount is inside the model's limit (P1.0 Fast 20,000; P2.0 25,000 quads or 50,000 triangles; H3.1 2,000,000; H3.5 Preview 5,000,000). On P2.0, 4 tries cost the same as 1, at one count or at four counts ("Use Same Polygon Count" off); P1.0 Fast has one try per run.
 - [ ] Text prompts read object, style, material, form, proportions: short keywords, no mood, light or camera words.
 - [ ] Thin parts are thick enough to survive (legs, tails, ears, straps, blades), or are named as a risk.
 - [ ] The card's polycount and texture come from the project's budget and from what its engine material actually uses (no PBR or HD texture the game ignores).

@@ -9,7 +9,7 @@ Tripo Studio has two, and its help page draws the line itself:
 | | **Smart Mesh** | **HD Model** |
 |---|---|---|
 | Made for | Game assets, real-time apps, web 3D | 3D printing, sculptures, visual art |
-| Polygons | 5,000 by default. P1.0 Fast: 500 to 20,000 triangles. P2.0: 500 to 25,000 quads (seen on the screen, 20.11 and 27.11) | H3.1, H3.0, H2.5: 500 to 2 million, quads or triangles (quads up to 50,000). H3.5 Preview: up to 5 million, no topology choice |
+| Polygons | 5,000 by default. P1.0 Fast: 500 to 20,000 triangles. P2.0: 500 to 25,000 quads (seen on the screen, 20.11 and 27.11), and since 05.12 also triangles, 500 to 50,000 | H3.1, H3.0, H2.5: 500 to 2 million, quads or triangles (quads up to 50,000). H3.5 Preview: up to 5 million, no topology choice |
 | Credits (button, 27.11) | P1.0 Fast 35; P2.0 100 for 1, 2 or 4 tries; texture is a separate step | H3.5 Preview 60 (struck price 130); H3.1 55; H3.0 and H2.5 40; each with texture at 4K, PBR and remove lighting |
 | Speed | Seconds | Minutes |
 | Gives | Clean, light topology that is easy to edit, rig and animate | Maximum geometric detail |
