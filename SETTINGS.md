@@ -63,7 +63,7 @@ How to choose in practice:
 | Resolution | The Texture step on 27.11: **2K 10, 4K 20, 8K 30 credits**. 8K is for assets seen close in a render. A game that caps textures at 1024 or 2048 px gains nothing from 4K or 8K: pick 2K |
 | Style reference | "Create Your Own Texture Style": upload an approved picture (its look is applied to the texture), or a preset (Mecha Pop, classic, Wood) |
 | Input | One picture, multi-views, or a text prompt (up to 1,000 characters) |
-| Remove lighting | On whenever the reference is shaded (the normal case: shading helps the shape, and this keeps it off the texture). It did not change the price |
+| Remove lighting | On whenever the reference is shaded and the model should look like a lit object (the normal case: shading helps the shape, and this keeps it off the texture). **Off when the drawn look is the point** (inked art with drawn highlights): on, it strips the ink and the highlights, and the skin comes out flat and blotchy, unlike the picture (seen 06.12.2026 on six skins; off, each read like its picture). The engine's own light then falls on drawn highlights too. It did not change the price |
 | Alignment | Per the docs: "original image" keeps the design's colours; "geometry" when picture and model disagree. Not on the Texture panel on 27.11 |
 | Fix a patch of paint | Edit, Magic brush: Gen Mode describes the new paint for the current view (Generate Preview, 5 credits; Creativity Strength left for a closer match); Paint Mode paints by hand with brush, bucket, eraser and colour picker, free |
 

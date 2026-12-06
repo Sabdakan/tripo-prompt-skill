@@ -63,7 +63,7 @@ When the shape is right and the paint is wrong, keep the model and texture it ag
 - **Style picture:** one of the project's approved pictures can steer the paint style together with the text.
 - **Reference pictures:** the design's own views (front required, two or more) give the closest match to the design.
 - Keeping the geometry seed and changing the texture seed gives a new texture on the same shape.
-- Turn on "remove lighting" when the reference has painted shadows.
+- Turn on "remove lighting" when the reference has painted shadows, unless the drawn look is the point: for inked art with drawn highlights leave it off, or the skin loses the ink and highlights (SETTINGS.md, "Remove lighting").
 
 ## From a design to words
 
