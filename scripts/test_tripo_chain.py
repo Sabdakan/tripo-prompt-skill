@@ -16,7 +16,8 @@ import tripo_chain as tc  # noqa: E402
 class FakeTripo:
     """Answers like the Studio MCP: tasks go running -> success after `steps_to_finish` reads."""
 
-    def __init__(self, steps_to_finish=2, fail_tool=None, lose_submit_of=None):
+    def __init__(self, steps_to_finish=2, fail_tool=None, lose_submit_of=None, fail_word="failed"):
+        self.fail_word = fail_word
         self.calls = []
         self.tasks = {}
         self.by_key = {}
@@ -36,7 +37,7 @@ class FakeTripo:
             t = self.tasks[args["task_id"]]
             t["reads"] += 1
             if t["reads"] >= self.steps_to_finish:
-                t["status"] = "failed" if t["tool"] == self.fail_tool else "success"
+                t["status"] = self.fail_word if t["tool"] == self.fail_tool else "success"
             out = {"task_id": args["task_id"], "status": t["status"]}
             if t["status"] == "success":
                 if t["tool"] in tc.IMAGE_TOOLS:
@@ -218,6 +219,15 @@ class TestRun(unittest.TestCase):
     def test_failed_task_stops_the_chain(self):
         path = make_plan(self.tmp)
         fake = FakeTripo(fail_tool="tripo_multiview_to_model")
+        r, *_ = runner(path, fake)
+        self.assertEqual(r.run(), 4)
+        self.assertEqual(len(fake.submits()), 1)
+
+    def test_fail_word_stops_the_chain(self):
+        # a texture task failed with status "fail" (seen on 06.12.2026); read as still running, the run waited
+        # its whole time and never stopped
+        path = make_plan(self.tmp)
+        fake = FakeTripo(fail_tool="tripo_multiview_to_model", fail_word="fail")
         r, *_ = runner(path, fake)
         self.assertEqual(r.run(), 4)
         self.assertEqual(len(fake.submits()), 1)

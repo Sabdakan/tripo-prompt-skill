@@ -42,7 +42,7 @@ from pathlib import Path
 
 SERVER = "tripo"
 IMAGE_TOOLS = {"tripo_generate_multiview_images", "tripo_split_image", "tripo_upscale_image"}
-FAILED = {"failed", "failure", "cancelled", "canceled", "banned", "expired", "error", "rejected"}
+FAILED = {"fail", "failed", "failure", "cancelled", "canceled", "banned", "expired", "error", "rejected"}
 UPLOAD_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 MODEL_UPLOAD = {".glb": "glb", ".fbx": "fbx", ".obj": "obj", ".stl": "stl"}
 
