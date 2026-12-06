@@ -66,6 +66,14 @@ approve it.
 
 - Auto-rig, then check every leg: a short or curled leg is replaced by its mirrored partner; stray weights are moved
   to the right bone.
+- **Read an auto-rig before its clips.**
+  - Count the limb chains: drop a duplicate chain, and put each leg's bones in one chain, in order.
+  - Name the jaw bones by hand: an eye's chain on the head can pass for a jaw.
+  - Give each loose piece of the mesh one part. A piece's stray points take the weights of its main part's nearest point. On the trunk, only the points of the neck, head or jaws are moved; the hips keep theirs, so they still bend.
+  - Then give corners at one place one set of weights, their average. Match the corners within 0.02 mm with a KD-tree, not by rounding, which splits 0.22730 from 0.22729.
+
+  Without this, a foot weighted half to the other leg tears as the walk plays.
+- **Aim, do not add, when two sides rest differently.** If a pair of antennae or legs rests in different poses, pose each bone to a world angle (its rest angle, the parents' turns and the head's pitch taken away). The same added turn sends one side through a nearby object and leaves the other short.
 - Clips: idle, walk, bite, carry and any work clips; antennae always moving; a walk's speed is set by its stride, so
   feet never slide.
 - A lighter crowd copy (a few thousand triangles) for crews and swarms: same bones, clips and extras.
@@ -87,6 +95,10 @@ approve it.
 
 - **Piece against piece:** play every clip and count, for each pair of pieces, the triangles that cut into each
   other; only the contacts present at rest are allowed.
+- **Skin cracks:** corners at one place (generators keep each face's corners apart) stay together through every
+  clip: none apart by more than 2 mm.
+- **Held objects and props:** a carried object touches only what holds it, never sinks into the ground, and never
+  passes into the props it works on (count the creature's points inside each prop on every frame).
 - **Crew against machine:** every crew mesh and every carried object against every piece of the machine; feet on
   the floor are listed apart.
 - **Read back what you exported:** triangles, bones, clips and extras the same as intended.
