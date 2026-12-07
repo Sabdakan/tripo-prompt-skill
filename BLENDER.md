@@ -50,6 +50,35 @@ approve it.
 - **Replace broken repeats with copies of the best one** (balls of a bearing, teeth, bolts).
 - **Mirror a good half** over a broken one when the object is symmetric (a leg, an abdomen).
 
+## Rebuilding a mesh and keeping its look
+
+When a generated mesh is too messy to edit (inner faces, holes, a triangle soup that will not bend), make a new
+mesh over it and carry its look across by baking. Every step is one script, run with a time limit.
+
+1. **Copy, weld, close.** Work on a copy; weld by distance; voxel-remesh it (about 250 steps along the longest side).
+   That closes holes and drops inner faces, at a few hundred thousand faces.
+2. **New quads from a remesher:**
+   - **Instant Meshes** (free, its own program, called from the script with a timeout): seconds. Good on solid shapes
+     (mounds, rocks, trunks, bodies); thin parts melt at low counts. Its face count is the count before it splits
+     every face into quads, so ask for a quarter, then once more by the ratio.
+   - **QRemeshify** (free Blender extension, QuadWild): follows edges and flat parts and keeps thin pieces; under a
+     minute from a light input, minutes from a heavy one. It has no face count: its density follows the triangles it
+     is given (decimate first to about a quarter of the quads wanted), then its quad size.
+   - **Not Blender's QuadriFlow** on generated models: it refuses any edge shorter than 0.0001 units, and with that
+     worked round it ran for hours without an end.
+3. **New UVs:** Smart UV Project, then pack.
+4. **Bake from the old mesh onto the new**, selected to active in Cycles (the GPU takes seconds): the base colour as
+   diffuse, colour only, with the old material's metal and glass set to 0 first (or the colour comes out dark), and a
+   tangent normal map for the surface detail. Cage about 1% of the size, ray distance about 3%.
+5. **Measure both ways**, as % of the size: new to old (its corners and its face centres) and old to new. In our tests
+   a mean under about 0.2% with 99% under about 1% kept the look.
+6. **Look:** old and new side by side, lit, then with the wires drawn.
+
+**Use it for** a messy or broken part, a mesh that must be rigged and bend, or a lighter copy of a solid shape.
+**Not for** a detailed model that already looks right: a whole rebuild only loses detail, so rebuild only what needs
+it. Other free helpers: UVgami (automatic UVs), Ucupaint (painting in layers), 3D Print Toolbox (mesh checks),
+LoopTools, and for hand retopology Bsurfaces, PolyQuilt, grimtopo and polytailor.
+
 ## Rigging a mechanism
 
 - **One skinned mesh, a bone per moving piece,** each piece weighted 1 to its bone; numbered chains for ropes.
@@ -136,3 +165,7 @@ approve it.
 - In Blender 4.4 and later an action has slots: when playing an imported clip, set each object's slot.
 - An action's frame range must cover its keys, or the export stops the clip early.
 - Python's `-c` and piped input may be blocked by the user's hooks: write scripts to files.
+- A long run (a remesh, a bake, a render) gets a hard time limit and its whole log in a file. Output piped through
+  `grep` or `head` shows nothing until the end, so a run that hangs looks like a run that works.
+- Blender's Wireframe modifier with even thickness (its default) shoots long spikes out of needle-thin faces. For a wire
+  overlay turn even thickness off, and before blaming a mesh for a fault in a picture, draw the original the same way.
