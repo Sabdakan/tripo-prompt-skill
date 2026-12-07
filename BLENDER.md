@@ -120,6 +120,25 @@ LoopTools, and for hand retopology Bsurfaces, PolyQuilt, grimtopo and polytailor
   holding its last pose.
 - **One GLB:** every armature's clip of the same name exported as one clip (NLA tracks named by clip).
 
+## Destruction by physics (a wreck from the model's own pieces)
+
+- **The model in parts stays the model:** the wreck moves, snaps and tears its own pieces. The simulation is baked to
+  keys, and the physics is removed before export.
+- **Release with speed:** hold every piece kinematic until the hit, key two frames of straight motion at its speed,
+  then let go; Bullet carries the speed on. Scale the scene up (about 4x) for the solver; 30 substeps, 30 iterations,
+  split impulse.
+- **Collision shapes:** each piece is a compound of convex chunks of its own faces (about one per 4 to 5 cm of the
+  model). A whole-piece hull of a curved shell overlaps its neighbours deeply and the solver throws them apart; mesh
+  shapes are unstable.
+- **Pieces that already cut into each other at rest** get a free link with their collision off. Once they are apart
+  by more than their two collision skins, the link's `disable_collisions` is cleared mid-run. In Blender 5.2 switching
+  the link off (`enabled`) does not bring the collision back, and removing the link object mid-run crashes Blender.
+- **Nothing kinematic moves through loose pieces:** a keyed piece pushes with unlimited force and throws whatever it
+  sweeps. Pieces in its way are held too, and their contacts with it come back only after it stops.
+- **Thin pieces** (cloth, silk, leaves) get a thicker collision skin, so fast pieces don't tunnel through them.
+- **The fall is chaotic:** run a few seeds of the same set-up. Keep a take that passes the piece-against-piece check
+  (no new cuts at the end) and throws nothing far.
+
 ## The checks (before every video)
 
 - **Piece against piece:** play every clip and count, for each pair of pieces, the triangles that cut into each
