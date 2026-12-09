@@ -143,6 +143,12 @@ LoopTools, and for hand retopology Bsurfaces, PolyQuilt, grimtopo and polytailor
 
 - **Piece against piece:** play every clip and count, for each pair of pieces, the triangles that cut into each
   other; only the contacts present at rest are allowed.
+- **A part added to a moving model touches nothing at rest** (a membrane, a band, a cover): the count allows
+  what touches at rest, so a new part that already cuts a neighbour there hides its cuts in motion. Fold it away
+  while it is not needed (its bones scaled to a speck in the air), hang it a hair off what it joins, and test its
+  own faces against its neighbours through the whole motion before building it.
+- **A see-through gap is measured by rays:** cast the picture's own camera rays through its pixels against the
+  posed mesh; a lit picture misleads (a clear wing behind a gap reads as a hole, a hole as shading).
 - **Skin cracks:** corners at one place (generators keep each face's corners apart) stay together through every
   clip: none apart by more than 2 mm.
 - **Held objects and props:** a carried object touches only what holds it, never sinks into the ground, and never
