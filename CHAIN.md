@@ -88,6 +88,14 @@ Tripo's tools cannot read the balance or cap spending. The plan's credits are th
 - Standard remesh and canvas workflows are not in it.
 - The authorization lasts 30 days and renews itself while used.
 
+## A model with no model link (09.12.2026)
+
+An image-to-model run on HD v3.5 (texture on) finished with a model asset that held only a preview picture (`image_url`, a WebP) and no `model_url`. The old save took whatever link it found and wrote that picture under the `.glb` name. Now:
+- a `model` save takes only `model_url`, and stops with a message when there is none;
+- a file saved under a `.glb` name must start with glTF's own bytes, or it is removed and the step stops.
+
+Such a model is saved with an export step instead: a tool step `tripo_export_model` with `model_from` and `"args": {"format": "glb"}`, then a `save` of kind `export` from that step.
+
 ## Facts found while building it (30.11.2026)
 
 - The Studio MCP accepts a client other than the assistant's own app. mcporter registered itself, and the consent page named it "mcporter (tripo)".

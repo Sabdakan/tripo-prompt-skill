@@ -208,11 +208,32 @@ def http_get(url: str, dest: Path):
     os.replace(tmp, dest)
 
 
-def first_url(d: dict) -> str | None:
-    for k in ("model_url", "download_url", "url", "image_url", "file_url"):
+# Which link each kind of save may take. A model takes only its own model link: an image_to_model asset on HD v3.5 can
+# carry a preview picture (image_url) and no model_url, and taking any link then saved a WebP under a .glb name
+# (09.12.2026). Such a model is saved through an export step.
+URL_KEYS = {
+    "model": ("model_url",),
+    "export": ("download_url", "url", "file_url", "model_url"),
+    "images": ("image_url", "url", "download_url", "file_url"),
+}
+
+
+def first_url(d: dict, keys=("model_url", "download_url", "url", "image_url", "file_url")) -> str | None:
+    for k in keys:
         if isinstance(d.get(k), str) and d[k].startswith("http"):
             return d[k]
     return None
+
+
+def check_glb(path: Path):
+    """A file saved under a .glb name must start with glTF's binary magic; otherwise it is removed and refused."""
+    if path.suffix.lower() != ".glb":
+        return
+    with open(path, "rb") as f:
+        head = f.read(4)
+    if head != b"glTF":
+        path.unlink()
+        raise RuntimeError(f"{path.name}: the download is not a GLB (it starts with {head!r}); nothing kept")
 
 
 class Runner:
@@ -328,21 +349,26 @@ class Runner:
         dests = step["to"] if isinstance(step["to"], list) else [step["to"]]
         if kind == "model":
             asset = self.call("tripo_get_model_asset", {"model_id": src["model_ids"][step.get("model_index", 0)]})
-            urls = [first_url(asset.get("model", asset))]
+            urls = [first_url(asset.get("model", asset), URL_KEYS["model"])]
+            if not urls[0]:
+                raise RuntimeError(f"step {sid}: the model asset has no model_url (only a preview picture); "
+                                   "save it through an export step (tool tripo_export_model, format glb, then save: export)")
         elif kind == "export":
             exp = self.call("tripo_get_model_export", {"export_id": src["export_id"]})
-            urls = [first_url(exp.get("export", exp))]
+            urls = [first_url(exp.get("export", exp), URL_KEYS["export"])]
         else:
             urls = []
             for iid in src.get("image_ids", [])[:len(dests)]:
                 a = self.call("tripo_get_image_asset", {"image_id": iid})
-                urls.append(first_url(a.get("image", a)))
+                urls.append(first_url(a.get("image", a), URL_KEYS["images"]))
         if len(urls) < len(dests) or not all(urls):
             raise RuntimeError(f"step {sid}: no download link in Tripo's reply")
         saved = []
         for url, rel in zip(urls, dests):
             dest = resolve(self.base, rel)
             self.get(url, dest)
+            if kind in ("model", "export"):
+                check_glb(dest)
             saved.append(str(dest))
         st.update(status="success", files=saved)
         self.save()

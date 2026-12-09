@@ -16,8 +16,10 @@ import tripo_chain as tc  # noqa: E402
 class FakeTripo:
     """Answers like the Studio MCP: tasks go running -> success after `steps_to_finish` reads."""
 
-    def __init__(self, steps_to_finish=2, fail_tool=None, lose_submit_of=None, fail_word="failed"):
+    def __init__(self, steps_to_finish=2, fail_tool=None, lose_submit_of=None, fail_word="failed", no_model_url=False):
         self.fail_word = fail_word
+        # seen 09.12.2026: an image_to_model asset on HD v3.5 held a preview picture and no model_url
+        self.no_model_url = no_model_url
         self.calls = []
         self.tasks = {}
         self.by_key = {}
@@ -48,6 +50,8 @@ class FakeTripo:
                     out["model_ids"] = [f"mdl-{args['task_id']}"]
             return {"task": out}
         if tool == "tripo_get_model_asset":
+            if self.no_model_url:
+                return {"model": {"model_id": args["model_id"], "image_url": f"https://dl/{args['model_id']}/studio_mesh.webp"}}
             return {"model_id": args["model_id"], "model_url": f"https://dl/{args['model_id']}.glb"}
         if tool == "tripo_get_model_export":
             return {"export_id": args["export_id"], "download_url": f"https://dl/{args['export_id']}.fbx"}
@@ -111,12 +115,12 @@ class Clock:
         self.t += s
 
 
-def runner(path, fake, minutes=9, out=None):
+def runner(path, fake, minutes=9, out=None, body=b"glTF\x02\x00\x00\x00 a fake binary glTF"):
     clock = Clock()
     puts, gets = [], []
     r = tc.Runner(path, call=fake, put=lambda u, d, h: puts.append((u, h)),
                   get=lambda u, dest: (gets.append((u, dest)), dest.parent.mkdir(parents=True, exist_ok=True),
-                                       dest.write_bytes(b"glb")),
+                                       dest.write_bytes(body)),
                   sleep=clock.sleep, clock=clock, poll=10, max_minutes=minutes,
                   out=(out.append if out is not None else (lambda s: None)))
     return r, puts, gets
@@ -243,6 +247,25 @@ class TestRun(unittest.TestCase):
         self.assertEqual(runner(path, fake)[0].run(), 0)
         self.assertEqual([t for t, _ in fake.submits()], ["tripo_multiview_to_model", "tripo_texture_model"])
         self.assertEqual(fake.by_key and len(fake.tasks), 2)
+
+    def test_model_without_model_url_is_refused_not_saved_from_its_preview(self):
+        # 09.12.2026: the save took the asset's image_url and wrote a WebP preview under the .glb name
+        path = make_plan(self.tmp)
+        fake = FakeTripo(no_model_url=True)
+        r, _, gets = runner(path, fake)
+        with self.assertRaises(RuntimeError) as cm:
+            r.run()
+        self.assertIn("export", str(cm.exception))
+        self.assertEqual(gets, [])
+        self.assertFalse((self.tmp / "3d" / "garden-shed_h31_v2.glb").exists())
+
+    def test_a_picture_downloaded_under_a_glb_name_is_refused(self):
+        path = make_plan(self.tmp)
+        r, *_ = runner(path, FakeTripo(), body=b"RIFF\x00\x00\x00\x00WEBPVP8X")
+        with self.assertRaises(RuntimeError) as cm:
+            r.run()
+        self.assertIn("not a GLB", str(cm.exception))
+        self.assertFalse((self.tmp / "3d" / "garden-shed_h31_v2.glb").exists())
 
     def test_tripo_error_on_submit_raises(self):
         path = make_plan(self.tmp)
