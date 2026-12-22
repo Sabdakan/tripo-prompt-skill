@@ -61,6 +61,9 @@ Tripo's tools cannot read the balance or cap spending. The plan's credits are th
   | 4 | a Tripo task failed | read the state file's `error` |
   | 5 | a submit's outcome is unknown | run with `--recover`, which asks Tripo by the step's key; never submit it again by hand |
   | 1 | any other error | |
+- **`UV_HANDLE_CLOSING`, exit 3221226505 (Windows, 22.12.2026):** the connector's Node falls over while closing. The runner keeps an
+  answer that arrived whole, and asks reads and upload addresses again (up to 5 times). A submit with no answer still stops the
+  run (exit 5): `--recover`, then the same plan again; a loop of those two finishes a long plan and never pays twice.
 - Never poll: run the command once, in the foreground or in the background, and read its result.
 
 ## Tripo's rules for this (read 30.11.2026: Terms and Acceptable Use Policy, both last updated 13.11.2026)
@@ -103,18 +106,8 @@ Such a model is saved with an export step instead: a tool step `tripo_export_mod
 - Tripo's file server answers **403 to Python's default User-Agent** ("Python-urllib/...") and 200 to any named agent. The script sends `tripo-chain/1.0`.
 - An error comes back as `{"code", "message", "retryable", "category", "action"}`, with mcporter's exit code 1. A model task's reply is `{"task": {task_id, status, model_ids, ...}}`, and `status` was `success` on a finished task.
 
-**Checked live, free:**
+**Checked live:**
 - resuming an existing task
 - downloading its GLB (glTF, read whole)
 - an image upload through a grant
-
-**Not yet checked live:**
-- a paid submit
-- an image task (multi-view pictures) and its download
-- an export download
-- `--recover`
-- **`UV_HANDLE_CLOSING`, exit 3221226505 (Windows, 22.12.2026):** the connector's Node falls over while closing. The runner keeps an
-  answer that arrived whole, and asks reads and upload addresses again (up to 5 times). A submit with no answer still stops the
-  run (exit 5): `--recover`, then the same plan again; a loop of those two finishes a long plan and never pays twice.
-
-Their reply shapes are read from the tool descriptions; the first real run confirms them.
+- paid submits, multi-view pictures, exports and their downloads, `--recover` (22.12.2026)

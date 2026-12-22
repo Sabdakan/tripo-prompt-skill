@@ -26,6 +26,7 @@ class FakeTripo:
         self.steps_to_finish = steps_to_finish
         self.fail_tool = fail_tool
         self.lose_submit_of = lose_submit_of
+        self.lookup_status = "running"
 
     def __call__(self, tool, args):
         self.calls.append((tool, json.loads(json.dumps(args))))
@@ -59,7 +60,7 @@ class FakeTripo:
             return {"image_id": args["image_id"], "image_url": f"https://dl/{args['image_id']}.png"}
         if tool.endswith("_by_idempotency_key"):
             tid = self.by_key.get(args["idempotency_key"])
-            return {"found": bool(tid), "task": {"task_id": tid, "status": "running"} if tid else None}
+            return {"found": bool(tid), "task": {"task_id": tid, "status": self.lookup_status} if tid else None}
         # a submit
         key = args["idempotency_key"]
         if key in self.by_key:  # Tripo returns the first task for a repeated key
@@ -247,6 +248,16 @@ class TestRun(unittest.TestCase):
         self.assertEqual(runner(path, fake)[0].run(), 0)
         self.assertEqual([t for t, _ in fake.submits()], ["tripo_multiview_to_model", "tripo_texture_model"])
         self.assertEqual(fake.by_key and len(fake.tasks), 2)
+
+    def test_a_lost_submit_that_has_finished_is_read_after_recovery(self):
+        """Seen 22.12.2026: the task had ended by the time it was looked up; it was marked done with no result."""
+        path = make_plan(self.tmp)
+        fake = FakeTripo(lose_submit_of="tripo_multiview_to_model")
+        self.assertEqual(runner(path, fake)[0].run(), 5)
+        fake.lookup_status = "success"
+        self.assertEqual(runner(path, fake)[0].recover(), 0)
+        self.assertEqual(runner(path, fake)[0].run(), 0)
+        self.assertEqual(len(fake.submits()), 2)
 
     def test_model_without_model_url_is_refused_not_saved_from_its_preview(self):
         # 09.12.2026: the save took the asset's image_url and wrote a WebP preview under the .glb name

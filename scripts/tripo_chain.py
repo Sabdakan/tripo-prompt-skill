@@ -426,8 +426,9 @@ class Runner:
                 self.report(step=step["id"], recovered=False, note="Tripo has no task for this key; "
                             "admission_unconfirmed=%s" % res.get("admission_unconfirmed"))
             else:
-                st.update(task_id=task["task_id"], status=str(task.get("status", "submitted")).lower(),
-                          credits=step["credits"])
+                # never "success" here: the next run reads the task itself, and with it what it made
+                st.update(task_id=task["task_id"], status="submitted", credits=step["credits"])
+                st.pop("error", None)
                 self.report(step=step["id"], recovered=True, task_id=task["task_id"])
             self.save()
         return 0
