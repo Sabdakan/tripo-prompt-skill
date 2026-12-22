@@ -113,5 +113,8 @@ Such a model is saved with an export step instead: a tool step `tripo_export_mod
 - an image task (multi-view pictures) and its download
 - an export download
 - `--recover`
+- **`UV_HANDLE_CLOSING`, exit 3221226505 (Windows, 22.12.2026):** the connector's Node falls over while closing. The runner keeps an
+  answer that arrived whole, and asks reads and upload addresses again (up to 5 times). A submit with no answer still stops the
+  run (exit 5): `--recover`, then the same plan again; a loop of those two finishes a long plan and never pays twice.
 
 Their reply shapes are read from the tool descriptions; the first real run confirms them.

@@ -327,5 +327,52 @@ class TestHttp(unittest.TestCase):
             self.assertTrue(ua and not ua.startswith("Python-urllib"), ua)
 
 
+class TestConnectorCrash(unittest.TestCase):
+    """On Windows mcporter's Node can fall over while closing (exit 3221226505, seen 22.12.2026 on about one call in three)."""
+
+    def ask(self, tool, *answers):
+        class P:
+            def __init__(self, a):
+                self.returncode, self.stdout, self.stderr = a
+
+        left, self.ran = list(answers), 0
+
+        def run(*a, **k):
+            self.ran += 1
+            return P(left.pop(0))
+
+        real, nap = tc.subprocess.run, tc.time.sleep
+        tc.subprocess.run, tc.time.sleep = run, lambda s: None
+        try:
+            m = tc.Mcporter.__new__(tc.Mcporter)
+            m.cmd, m.server, m.timeout_ms = ["mcporter"], "tripo", 1000
+            return m(tool, {})
+        finally:
+            tc.subprocess.run, tc.time.sleep = real, nap
+
+    CRASH = (3221226505, "", "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)")
+
+    def test_a_whole_answer_counts_though_the_program_fell_over_after_it(self):
+        r = self.ask("tripo_image_to_model", (3221226505, '{"task": {"task_id": "t1"}}', "Assertion failed"))
+        self.assertEqual((r["task"]["task_id"], self.ran), ("t1", 1))
+
+    def test_a_free_read_is_asked_again(self):
+        r = self.ask("tripo_get_model_task", self.CRASH, self.CRASH, (0, '{"task": {"status": "running"}}', ""))
+        self.assertEqual((r["task"]["status"], self.ran), ("running", 3))
+
+    def test_an_upload_grant_is_asked_again(self):
+        self.ask("tripo_create_image_upload_grant", self.CRASH, (0, '{"upload_grant": {}}', ""))
+        self.assertEqual(self.ran, 2)
+
+    def test_a_submit_with_no_answer_is_never_sent_again(self):
+        with self.assertRaises(RuntimeError):
+            self.ask("tripo_image_to_model", self.CRASH, (0, '{"task": {"task_id": "t2"}}', ""))
+        self.assertEqual(self.ran, 1)
+
+    def test_an_error_answer_is_still_an_error(self):
+        with self.assertRaises(tc.TripoError):
+            self.ask("tripo_image_to_model", (1, '{"code": "concurrency_limit_reached", "message": "wait"}', ""))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

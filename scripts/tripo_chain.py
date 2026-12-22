@@ -57,6 +57,13 @@ class Refused(Exception):
     pass
 
 
+NODE_CRASH = 3221226505  # 0xC0000409: Node's own check failed while it closed
+
+
+class NodeCrash(RuntimeError):
+    pass
+
+
 # ---------------------------------------------------------------- calling Tripo through mcporter
 
 def mcporter_command() -> list[str]:
@@ -81,6 +88,18 @@ class Mcporter:
         self.server, self.timeout_ms = server, timeout_ms
 
     def __call__(self, tool: str, args: dict) -> dict:
+        # On Windows mcporter's Node can fall over while closing (seen 22.12.2026, about one call in three). A call that
+        # only reads, or asks for an upload address, is asked again; one that submits work never is (see --recover).
+        free = tool.startswith(("tripo_get_", "tripo_list_")) or tool.endswith("_upload_grant")
+        for left in range(5 if free else 0, -1, -1):
+            try:
+                return self.once(tool, args)
+            except NodeCrash:
+                if not left:
+                    raise
+                time.sleep(2)
+
+    def once(self, tool: str, args: dict) -> dict:
         proc = subprocess.run(
             self.cmd + ["call", f"{self.server}.{tool}", "--args", json.dumps(args),
                         "--output", "json", "--no-oauth", "--timeout", str(self.timeout_ms)],
@@ -90,6 +109,8 @@ class Mcporter:
             data = json.loads(out) if out else {}
         except json.JSONDecodeError:
             data = {}
+        if proc.returncode == NODE_CRASH and isinstance(data, dict) and data and "code" not in data:
+            return data  # the answer had arrived whole before the program fell over
         if proc.returncode != 0 or (isinstance(data, dict) and "code" in data and "task" not in data
                                     and data.get("code") not in (None, 0, "ok")):
             if isinstance(data, dict) and data.get("code"):
@@ -97,7 +118,8 @@ class Mcporter:
             tail = (proc.stderr or out)[-400:]
             if "auth" in tail.lower() or "401" in tail:
                 tail += "\n(sign in again: mcporter auth tripo)"
-            raise RuntimeError(f"mcporter failed (exit {proc.returncode}): {tail}")
+            raise (NodeCrash if proc.returncode == NODE_CRASH else RuntimeError)(
+                f"mcporter failed (exit {proc.returncode}): {tail}")
         return data
 
 
