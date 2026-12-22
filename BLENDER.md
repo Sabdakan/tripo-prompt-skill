@@ -41,6 +41,9 @@ approve it.
 - **Stand it level first** (generators often tilt a model): find its base or its main axis and turn it upright.
 - **Split merged parts:** cut by planes or by the parts' own groups; a part generated in one with its neighbour is cut
   free before rigging.
+- **Every cut ends clean and closed.** Never delete faces by a box or by hand along the triangles: the edge comes out
+  saw-toothed and open, and a torn stump is left on the other side. Cut with a plane or along a clean loop, saw a beam off
+  square, close **both** ends in the part's own material, and delete what is left over the same minute.
 - **Remove scraps** (stray strips, flakes, a stone stuck to a strap): find them by position, size or texture colour,
   delete, and close the holes.
 - **Close holes:** fill the opening, then give the new faces the texture of **one** spot of the surrounding surface
@@ -141,6 +144,12 @@ LoopTools, and for hand retopology Bsurfaces, PolyQuilt, grimtopo and polytailor
 
 ## The checks (before every video)
 
+- **Broken parts, first of all, on the exported file:** weld by place, then look for open edges that are saw-toothed,
+  stumps and loose scraps, faces seen from behind (a hole), and parts that leave the body in a clip (a part weighted to the
+  wrong bone looks right at rest and tears off in a bite, a jump or a shot). Photograph the model close from all sides and
+  at several moments of **every** clip, and look at the sheet by eye: numbers alone call bark broken and miss a part that
+  ends in nothing. Do it for every copy made from the model (full, reduced, dead or damaged): each can break on its own.
+  Nothing is shown for approval or put into a game before it passes.
 - **Piece against piece:** play every clip and count, for each pair of pieces, the triangles that cut into each
   other; only the contacts present at rest are allowed.
 - **A part added to a moving model touches nothing at rest** (a membrane, a band, a cover): the count allows
