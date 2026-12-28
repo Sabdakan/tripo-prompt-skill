@@ -75,6 +75,8 @@ Four icons: **Image to Model**; **Multi-view Images to 3D** (slots Front, Left, 
 
 ### Generate Image for 3D (the Image tool)
 
+**Several reference pictures (seen 28.12, GPT Image 2.5):** the upload box takes nine at once (several uploads add up; they scroll sideways; the button stays grey until all are up; the form keeps them for the next run). A 4K picture then takes 2 to 7 minutes instead of 1. The model's safety check can refuse a run ("The input image doesn't meet the model's safety guidelines") and accept the very same pictures and prompt in the next one: run it again once, unchanged, before leaving a picture out. Aspect ratio and model are shared by all open tabs of the account: another tab's choice changes yours, and a second click on a chosen ratio takes it off, so look at the ratio and the price right before Generate.
+
 Models and prices: the table row "Image generation inside Tripo" above. Templates, each with Tripo's own "Best with": **Character Extraction** (each part in 3D; Nano Banana 2, image input); **Head Extraction** (facial detail; Nano Banana, 1:1, image reference); **T Pose** ("standard T-pose for rigging and animation"; Nano Banana, 1:1, Smart Mesh); **3D Enhance** ("3D style to enhance depth and achieve better 3D results"; Nano Banana, image reference); **Character Completion** (complete missing parts); **Photo to Figure**; **Asset Extraction** (scene elements, 16:9, Smart Mesh); **Variants** ("variations in the same style"; Nano Banana 2); **3D Print-Ready** (white model style). Filters: All, Game, 3D Printing, Style. Generate Multi-Views appears after a picture is uploaded or made: not read.
 
 ### The tools on a finished model (left rail)
