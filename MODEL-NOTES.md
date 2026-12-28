@@ -20,7 +20,7 @@ Tripo changes its models, names and prices often, and its own pages disagree wit
 | 4 generations at once | Subscribers, for the same credit cost | Seen 20.11 (free account): "Number of Generation: 1 / 2 / 4" beside one Polycount setting. **Seen 27.11 (Max): P2.0 only** (P1.0 Fast has no such choice). The button shows the **same price for 1, 2 and 4** (100 for P2.0). Under it, **"Customize Poly Counts"** opens the Topology panel, whose switch **"Use Same Polygon Count"** (on by default) turned off gives **Model 01 to Model 04 a polycount each** (500 to 25,000 apiece), still 100 credits. So one run of 4 can be four tries at one count **or a spread of four counts**. The 20.11 reading ("a spread is one paid run per count") was the free account's view and is replaced |
 | Plans (upgrade offer, 20.11) | - | Max: 25,000 credits a month, $45 a month billed yearly ($540), "50% off"; Pro: 3,000 credits, $10 a month billed yearly. Max lists: Agentic Canvas 50% off AI 3D Lab credits, 100 concurrent tasks, batch-generate up to 30 models, permanent edit history, unlimited free retries and storage, unlimited batch exports and DCC Bridge. **27.11 plans page:** "Plans" below |
 | The account read on 20.11 | - | A **free-plan** account (160 credits; banner "Upgrade to unlock Smart Mesh & Multi-Views"). **27.11: a Max plan** was read, every panel (the paid screen below) |
-| Free retries | None on Free, 3 on Pro, unlimited on Max and Team. What counts as a retry is not defined | 27.11 plans table: Free retry "3" (Pro), "Unlimited" (Max, Team). The Retry button itself shows only on a model the user generated: not read yet |
+| Free retries | None on Free, 3 on Pro, unlimited on Max and Team. What counts as a retry is not defined | 27.11 plans table: Free retry "3" (Pro), "Unlimited" (Max, Team). The Retry button itself shows only on a model the user generated. **Read 28.12 (Max):** under a model made on the website stands **"Free Retry"**, its tip "Retry generation for free if you're not satisfied. The current version can be found in model history." (not pressed yet). A model made through the MCP has no such button: every redo there is a full paid run |
 | Failed generation | Credits returned within an hour | |
 | Edit history | 1 day Free, 7 days Pro, permanent Max and Team | |
 | Credit prices (pricing page) | HD Generate 15 (Ultra +15, parts +30, texture +10, HD texture +10, quad +5); Smart Mesh 35 (P2.0 +65); Segmentation 5 (+5 a completed part); Retopology 5 (quad +5, Smart Lowpoly +30); Texture 10 (style reference +5, PBR +5, HD +10); Auto Rig 20 | |
@@ -192,7 +192,7 @@ Read-only: the 39 tools' own descriptions and the free list calls; no task was s
 
 - **Smart Mesh at the budget, or above it and reduced afterwards**, for creatures with thin legs.
 - **Base Smart Mesh or P2.0** for models that will be rigged.
-- **What a free retry covers** on the user's plan: read the cost on the button before pressing.
+- **What a free retry covers:** whether it takes changed pictures or settings, or only runs the same ones again (the button is there since 28.12, see "Free retries").
 - **H3.5 Preview against Smart Mesh** for a game asset: H3.5 says "game asset workflows" but has no topology or low-count setting, so it is a source to reduce, not a finished game mesh.
 - **Four counts in one run** (P2.0, "Use Same Polygon Count" off) against four tries at one count: which holds thin legs better for the same 100 credits.
 - **Whether a text box sits beside a picture** on the user's screen, and what it changes.
